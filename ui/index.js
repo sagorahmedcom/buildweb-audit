@@ -10,9 +10,9 @@ const ISSUES = [ 'critical', 'warning', 'notice' ];
 const pageUrl = ( page, extra = '' ) => `${ boot.urls.admin }?page=${ page }${ extra }`;
 const statusLabel = ( s ) =>
 	( {
-		critical: __( 'Critical', 'buildweb-audit' ),
-		warning: __( 'Warning', 'buildweb-audit' ),
-		notice: __( 'Notice', 'buildweb-audit' ),
+		critical: __( 'Urgent', 'buildweb-audit' ),
+		warning: __( 'Important', 'buildweb-audit' ),
+		notice: __( 'Small', 'buildweb-audit' ),
 		pass: __( 'Passed', 'buildweb-audit' ),
 		skipped: __( 'Skipped', 'buildweb-audit' ),
 		error: __( 'Error', 'buildweb-audit' ),
@@ -45,7 +45,7 @@ async function ajax( action, data = {} ) {
 	return json.data;
 }
 
-function RunControl( { domains, onDone } ) {
+function RunControl( { domains, onDone, simple } ) {
 	const [ profile, setProfile ] = useState( 'full' );
 	const [ progress, setProgress ] = useState( null );
 	const [ failed, setFailed ] = useState( false );
@@ -54,7 +54,7 @@ function RunControl( { domains, onDone } ) {
 		setFailed( false );
 		setProgress( { done: 0, total: 0, current: '' } );
 		try {
-			const { run_id: id } = await ajax( 'bwa_run_start', { profile } );
+			const { run_id: id } = await ajax( 'bwa_run_start', { profile: simple ? 'full' : profile } );
 			let p;
 			do {
 				p = await ajax( 'bwa_run_step', { run_id: id } );
@@ -70,20 +70,22 @@ function RunControl( { domains, onDone } ) {
 	return (
 		<div className="bwa-run">
 			<div className="bwa-row">
-				<select value={ profile } onChange={ ( e ) => setProfile( e.target.value ) } aria-label={ __( 'What to audit', 'buildweb-audit' ) }>
-					<option value="full">{ __( 'Full audit', 'buildweb-audit' ) }</option>
-					<option value="quick">{ __( 'Quick audit', 'buildweb-audit' ) }</option>
-					{ domains.map( ( d ) => (
-						<option key={ d.id } value={ d.id }>{ d.label }</option>
-					) ) }
-				</select>
-				<Btn type="button" onClick={ start } disabled={ !! progress }>{ __( 'Run audit', 'buildweb-audit' ) }</Btn>
+				{ ! simple && (
+					<select value={ profile } onChange={ ( e ) => setProfile( e.target.value ) } aria-label={ __( 'What to audit', 'buildweb-audit' ) }>
+						<option value="full">{ __( 'Full audit', 'buildweb-audit' ) }</option>
+						<option value="quick">{ __( 'Quick audit', 'buildweb-audit' ) }</option>
+						{ domains.map( ( d ) => (
+							<option key={ d.id } value={ d.id }>{ d.label }</option>
+						) ) }
+					</select>
+				) }
+				<Btn type="button" onClick={ start } disabled={ !! progress }>{ simple ? __( 'Check my site', 'buildweb-audit' ) : __( 'Run audit', 'buildweb-audit' ) }</Btn>
 			</div>
 			<div role="status">
 				{ progress && (
 					<Fragment>
 						<progress max={ progress.total || 1 } value={ progress.done } />
-						<span>{ progress.done } / { progress.total } { progress.current }</span>
+						<span>{ sprintf( /* translators: 1: done, 2: total. */ __( 'Checking %1$d of %2$d…', 'buildweb-audit' ), progress.done, progress.total ) }</span>
 					</Fragment>
 				) }
 				{ failed && <span>{ __( 'The audit stopped. Reload the page and try again.', 'buildweb-audit' ) }</span> }
@@ -92,53 +94,98 @@ function RunControl( { domains, onDone } ) {
 	);
 }
 
+/** One button: preview a reversible fix, or show the steps. */
+function Action( { f, open, onToggle } ) {
+	if ( f.fix && f.fix.kind === 'bounded' ) {
+		return (
+			<Post action="request" fields={ { finding_id: f.finding_id } }>
+				<Btn primary>{ __( 'Fix it', 'buildweb-audit' ) }</Btn>
+			</Post>
+		);
+	}
+	return <Btn type="button" aria-expanded={ open } onClick={ onToggle }>{ open ? __( 'Hide', 'buildweb-audit' ) : __( 'Show me how', 'buildweb-audit' ) }</Btn>;
+}
+
+function Todo( { f, number } ) {
+	const [ open, setOpen ] = useState( false );
+	return (
+		<section className="bwa-panel bwa-todo">
+			<span className="bwa-num">{ number }</span>
+			<div className="bwa-grow">
+				<h2>{ f.plain.title }</h2>
+				<p className="bwa-muted">{ f.plain.why }</p>
+				{ open && <p className="bwa-how">{ f.plain.how }</p> }
+			</div>
+			<Action f={ f } open={ open } onToggle={ () => setOpen( ! open ) } />
+		</section>
+	);
+}
+
+function verdict( run, top ) {
+	if ( ! run ) {
+		return __( 'Let us check your site', 'buildweb-audit' );
+	}
+	if ( top[ 0 ] && top[ 0 ].status === 'critical' ) {
+		return __( 'Something needs your attention now', 'buildweb-audit' );
+	}
+	if ( run.overall >= 90 ) {
+		return __( 'Your site is in great shape', 'buildweb-audit' );
+	}
+	return run.overall >= 70 ? __( 'Your site is in good shape', 'buildweb-audit' ) : __( 'Your site needs some work', 'buildweb-audit' );
+}
+
 function Overview() {
 	const [ data, setData ] = useState( boot );
-	const { run, domains, top = [] } = data;
+	const [ areas, setAreas ] = useState( false );
+	const { run, domains, top = [], issues = 0 } = data;
 	return (
 		<Fragment>
-			<div className="bwa-bento">
-				<section className="bwa-tile bwa-hero">
-					<span>{ __( 'Overall score', 'buildweb-audit' ) }</span>
-					<strong>{ run && run.overall !== null ? run.overall : '–' }</strong>
-					<small>
-						{ run
-							? /* translators: 1: date, 2: profile. */
-							  sprintf( __( 'Last run %1$s UTC (%2$s)', 'buildweb-audit' ), run.finished_at, run.profile )
-							: __( 'No audit yet.', 'buildweb-audit' ) }
-					</small>
-					<RunControl domains={ domains } onDone={ setData } />
-				</section>
-				{ domains.map( ( d ) => (
-					<a key={ d.id } className={ `bwa-tile is-${ d.band }` } href={ pageUrl( 'bwa-report', `&domain=${ d.id }` ) }>
-						<span>{ d.label }</span>
-						<strong>{ d.score === null ? '–' : d.score }</strong>
-						<small>{ d.delta ? ( d.delta > 0 ? '+' : '' ) + d.delta : '' }</small>
-					</a>
-				) ) }
-			</div>
+			<section className="bwa-tile bwa-hero">
+				{ run && run.overall !== null && <strong title={ __( 'Score out of 100', 'buildweb-audit' ) }>{ run.overall }</strong> }
+				<div className="bwa-grow">
+					<h2>{ verdict( run, top ) }</h2>
+					<span>
+						{ ! run && __( 'It takes a minute or two and changes nothing.', 'buildweb-audit' ) }
+						{ run && ( top.length
+							? sprintf( /* translators: %d: number of things. */ _n( 'Start with this %d thing.', 'Start with these %d things.', top.length, 'buildweb-audit' ), top.length )
+							: __( 'Nothing needs doing right now.', 'buildweb-audit' ) ) }
+					</span>
+				</div>
+				<RunControl simple domains={ domains } onDone={ setData } />
+			</section>
 			{ data.pending > 0 && (
 				<a className="bwa-panel bwa-pending" href={ pageUrl( 'bwa-approvals' ) }>
 					{ sprintf( /* translators: %d: number of fixes. */ _n( '%d fix is waiting for your approval.', '%d fixes are waiting for your approval.', data.pending, 'buildweb-audit' ), data.pending ) }
 				</a>
 			) }
-			{ top.length > 0 && (
-				<section className="bwa-panel">
-					<h2>{ __( 'Fix these first', 'buildweb-audit' ) }</h2>
-					{ top.map( ( f ) => (
-						<div key={ f.finding_id } className="bwa-line">
-							<Tag status={ f.status } />
-							<span className="bwa-grow">{ f.title }</span>
-							{ f.fix && f.fix.kind === 'bounded' ? (
-								<Post action="request" fields={ { finding_id: f.finding_id } }>
-									<Btn>{ __( 'Preview fix', 'buildweb-audit' ) }</Btn>
-								</Post>
-							) : (
-								<a className="bwa-btn" href={ pageUrl( 'bwa-report', `&domain=${ f.domain }` ) }>{ __( 'View', 'buildweb-audit' ) }</a>
-							) }
-						</div>
-					) ) }
-				</section>
+			{ top.map( ( f, i ) => (
+				<Todo key={ f.finding_id } f={ f } number={ i + 1 } />
+			) ) }
+			<div className="bwa-row bwa-more">
+				{ issues > top.length && (
+					<a href={ pageUrl( 'bwa-report' ) }>{ sprintf( /* translators: %d: number of things. */ _n( 'Show %d more thing', 'Show %d more things', issues - top.length, 'buildweb-audit' ), issues - top.length ) }</a>
+				) }
+				<span className="bwa-grow" />
+				{ run && (
+					<button type="button" className="bwa-link" aria-expanded={ areas } onClick={ () => setAreas( ! areas ) }>
+						{ areas ? __( 'Hide areas and scores', 'buildweb-audit' ) : __( 'Show all areas and scores', 'buildweb-audit' ) }
+					</button>
+				) }
+			</div>
+			{ areas && (
+				<Fragment>
+					<p className="bwa-muted">{ sprintf( /* translators: 1: date, 2: profile. */ __( 'Last run %1$s UTC (%2$s)', 'buildweb-audit' ), run.finished_at, run.profile ) }</p>
+					<div className="bwa-bento">
+						{ domains.map( ( d ) => (
+							<a key={ d.id } className={ `bwa-tile is-${ d.band }` } href={ pageUrl( 'bwa-report', `&domain=${ d.id }` ) }>
+								<span>{ d.label }</span>
+								<strong>{ d.score === null ? '–' : d.score }</strong>
+								<small>{ d.delta ? ( d.delta > 0 ? '+' : '' ) + d.delta : '' }</small>
+							</a>
+						) ) }
+					</div>
+					<RunControl domains={ domains } onDone={ setData } />
+				</Fragment>
 			) }
 		</Fragment>
 	);
@@ -146,38 +193,48 @@ function Overview() {
 
 function Finding( { f } ) {
 	const [ copied, setCopied ] = useState( false );
-	const { fix } = f;
+	const { fix, plain } = f;
+	const issue = ISSUES.includes( f.status );
 	return (
 		<details className="bwa-panel bwa-finding">
 			<summary>
-				<Tag status={ f.status } /> <strong>{ f.title }</strong> <span className="bwa-muted">{ ( f.evidence || '' ).slice( 0, 120 ) }</span>
+				<Tag status={ f.status } /> <strong>{ issue ? plain.title : f.title }</strong>
 			</summary>
-			<p><b>{ __( 'Measured', 'buildweb-audit' ) }:</b> { f.evidence }</p>
-			<p><b>{ __( 'Why it matters', 'buildweb-audit' ) }:</b> { f.explanation }</p>
-			{ fix && fix.kind === 'bounded' && (
+			{ issue && (
 				<Fragment>
-					<p>{ sprintf( /* translators: %s: risk label. */ __( 'A reversible fix is available (risk: %s). Nothing changes until you approve it.', 'buildweb-audit' ), fix.risk ) }</p>
-					<Post action="request" fields={ { finding_id: f.finding_id } }>
-						<Btn primary>{ __( 'Preview fix', 'buildweb-audit' ) }</Btn>
+					<p>{ plain.why }</p>
+					<p className="bwa-how">{ plain.how }</p>
+					{ fix && fix.kind === 'bounded' && (
+						<Fragment>
+							<Post action="request" fields={ { finding_id: f.finding_id } }>
+								<Btn primary>{ __( 'Fix it', 'buildweb-audit' ) }</Btn>
+							</Post>
+							<p className="bwa-muted">{ __( 'You see a preview first. Nothing changes until you approve it, and you can undo it.', 'buildweb-audit' ) }</p>
+						</Fragment>
+					) }
+				</Fragment>
+			) }
+			<details className="bwa-tech">
+				<summary>{ __( 'Technical details', 'buildweb-audit' ) }</summary>
+				<p><b>{ f.title }</b></p>
+				<p>{ f.evidence || f.skip_reason }</p>
+				<p>{ f.explanation }</p>
+				{ fix && fix.kind !== 'bounded' && (
+					<Fragment>
+						<pre>{ fix.brief }</pre>
+						<Btn type="button" onClick={ () => navigator.clipboard.writeText( fix.brief ).then( () => setCopied( true ) ) }>
+							{ copied ? __( 'Copied', 'buildweb-audit' ) : __( 'Copy for your developer', 'buildweb-audit' ) }
+						</Btn>
+					</Fragment>
+				) }
+				{ issue && (
+					<Post action="snooze" fields={ { finding_id: f.finding_id } } className="bwa-row bwa-snooze">
+						<input type="text" name="reason" required placeholder={ __( 'Reason', 'buildweb-audit' ) } aria-label={ __( 'Reason', 'buildweb-audit' ) } />
+						<input type="date" name="until" required aria-label={ __( 'Hide until', 'buildweb-audit' ) } />
+						<Btn>{ __( 'Hide until then', 'buildweb-audit' ) }</Btn>
 					</Post>
-				</Fragment>
-			) }
-			{ fix && fix.kind !== 'bounded' && (
-				<Fragment>
-					<p><b>{ __( 'What to do', 'buildweb-audit' ) }</b> ({ fix.risk })</p>
-					<pre>{ fix.brief }</pre>
-					<Btn type="button" onClick={ () => navigator.clipboard.writeText( fix.brief ).then( () => setCopied( true ) ) }>
-						{ copied ? __( 'Copied', 'buildweb-audit' ) : __( 'Copy brief', 'buildweb-audit' ) }
-					</Btn>
-				</Fragment>
-			) }
-			{ ISSUES.includes( f.status ) && (
-				<Post action="snooze" fields={ { finding_id: f.finding_id } } className="bwa-row bwa-snooze">
-					<input type="text" name="reason" required placeholder={ __( 'Reason', 'buildweb-audit' ) } aria-label={ __( 'Reason', 'buildweb-audit' ) } />
-					<input type="date" name="until" required aria-label={ __( 'Snooze until', 'buildweb-audit' ) } />
-					<Btn>{ __( 'Snooze', 'buildweb-audit' ) }</Btn>
-				</Post>
-			) }
+				) }
+			</details>
 		</details>
 	);
 }
@@ -195,8 +252,8 @@ function Issues() {
 	return (
 		<Fragment>
 			<div className="bwa-row bwa-bar">
-				<select value={ domain } onChange={ ( e ) => setDomain( e.target.value ) } aria-label={ __( 'Domain', 'buildweb-audit' ) }>
-					<option value="">{ __( 'All domains', 'buildweb-audit' ) }</option>
+				<select value={ domain } onChange={ ( e ) => setDomain( e.target.value ) } aria-label={ __( 'Area', 'buildweb-audit' ) }>
+					<option value="">{ __( 'All areas', 'buildweb-audit' ) }</option>
 					{ boot.domains.map( ( d ) => (
 						<option key={ d.id } value={ d.id }>{ d.label }</option>
 					) ) }

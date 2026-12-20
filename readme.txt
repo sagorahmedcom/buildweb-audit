@@ -4,7 +4,7 @@ Tags: audit, performance, security, seo, health
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,9 @@ No. An audit writes only to the plugin's own database tables.
 Not in this version. Network activation is refused.
 
 == Changelog ==
+
+= 0.2.2 =
+* Simpler Overview: a plain verdict and the three things to do first, with scores one click away. Issues are worded in everyday language, with technical details folded.
 
 = 0.2.1 =
 * "Check again" on Dashboard → Updates now asks GitHub instead of using the cached answer.

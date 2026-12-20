@@ -17,7 +17,9 @@ defined( 'ABSPATH' ) || exit;
 final class Data {
 
 	public static function for_page( $page ) {
-		$run  = Runs::latest();
+		// A one-area run must not pass for the state of the whole site.
+		$run  = Runs::latest( 'full' );
+		$run  = $run ? $run : Runs::latest();
 		$data = array(
 			'page'    => $page,
 			'urls'    => array(
@@ -55,14 +57,16 @@ final class Data {
 		}
 
 		if ( 'bwa' === $page && $run ) {
-			$data['top'] = Runs::findings(
+			$found          = Runs::findings(
 				$run['run_id'],
 				array(
 					'min_severity'    => 'notice',
 					'include_snoozed' => false,
-					'limit'           => 5,
+					'limit'           => 3,
 				)
-			)['items'];
+			);
+			$data['top']    = array_map( array( self::class, 'plain' ), $found['items'] );
+			$data['issues'] = $found['total'];
 		}
 		if ( 'bwa-report' === $page && $run ) {
 			$data['findings'] = self::findings( $run['run_id'] );
@@ -103,7 +107,17 @@ final class Data {
 			$items = array_merge( $items, $batch['items'] );
 			$more  = $batch['items'] && count( $items ) < $batch['total'];
 		} while ( $more );
-		return $items;
+		return array_map( array( self::class, 'plain' ), $items );
+	}
+
+	private static function plain( array $f ) {
+		$plain      = Plain::get( $f['check_id'] );
+		$f['plain'] = $plain ? $plain : array(
+			'title' => $f['title'],
+			'why'   => $f['explanation'],
+			'how'   => $f['fix']['brief'] ?? '',
+		);
+		return $f;
 	}
 
 	private static function approvals() {

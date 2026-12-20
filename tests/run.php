@@ -150,6 +150,11 @@ ok( isset( \BuildWeb\Audit\Admin\Data::for_page( 'bwa-settings' )['settings']['s
 $routes = array_keys( rest_get_server()->get_routes() );
 ok( array() === preg_grep( '#buildweb-audit/v1/(approve|decide|reject|data)#', $routes ), 'no REST route approves or leaks nonces' );
 
+$unworded = array_filter( array_keys( Registry::all() ), static function ( $id ) {
+	return 0 !== strpos( $id, 'env.broken' ) && null === \BuildWeb\Audit\Admin\Plain::get( $id );
+} );
+ok( ! $unworded, 'every check has plain wording ' . implode( ' ', $unworded ) );
+
 // Deferred heavy checks finish from cron.
 $run = ( new Runner() )->run( array( 'checks' => array( 'env.php_version', 'db.orphan_tables' ), 'trigger' => 'ability', 'defer_heavy' => true ) );
 ok( 'running' === $run['status'] && wp_next_scheduled( 'bwa_run_heavy', array( $run['run_id'] ) ), 'heavy checks deferred to cron' );

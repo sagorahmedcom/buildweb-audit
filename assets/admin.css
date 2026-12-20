@@ -14,10 +14,18 @@ a.bwa-tile:hover{transform:translateY(-2px);color:inherit}
 .bwa-tile.is-red{background:#fcebeb;color:#791f1f}
 .bwa-tile.is-amber{background:#faeeda;color:#633806}
 .bwa-tile.is-green{background:#eaf3de;color:#27500a}
-.bwa-hero{grid-column:span 2;grid-row:span 2;background:#3c3489;color:#eeedfe}
-.bwa-hero strong{font-size:72px;line-height:1.05}
-.bwa-run{margin-top:10px}.bwa-run progress{width:100%;margin-top:8px}
+.bwa-hero{flex-direction:row;flex-wrap:wrap;align-items:center;gap:20px;background:#3c3489;color:#eeedfe;padding:22px 24px;margin-bottom:12px}
+.bwa-hero strong{font-size:60px;line-height:1}
+.bwa-hero h2{color:#fff;font-size:22px;margin:0 0 4px}
+.bwa-run progress{width:100%;margin-top:8px}
 .bwa-run [role=status] span{display:block;font-size:12px}
+.bwa-app .bwa-todo{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.bwa-todo h2{margin:0}.bwa-todo p{margin:4px 0 0}
+.bwa-num{font-size:24px;font-weight:600;color:#646970;min-width:20px}
+.bwa-app .bwa-how{background:#f6f7f7;border-radius:8px;padding:10px 12px;margin-top:8px;color:#1d2327}
+.bwa-more{margin:4px 4px 16px}
+.bwa-link{background:none;border:0;padding:0;cursor:pointer;color:#2271b1;text-decoration:underline;font-size:13px}
+.bwa-tech{margin-top:10px}.bwa-tech>summary{color:#646970}
 .bwa-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bwa-bar{margin-bottom:12px}
 .bwa-grow{flex:1;min-width:120px}
@@ -48,4 +56,3 @@ a.bwa-tile:hover{transform:translateY(-2px);color:inherit}
 .bwa-settings{max-width:620px;display:flex;flex-direction:column;gap:14px}
 .bwa-field{display:flex;flex-direction:column;gap:4px;font-weight:600}
 .bwa-field input,.bwa-field textarea,.bwa-field select{font-weight:400;max-width:100%}
-@media (max-width:520px){.bwa-hero{grid-column:1/-1}}
