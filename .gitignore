@@ -2,3 +2,5 @@ vendor/
 dist/
 .DS_Store
 composer.lock
+node_modules/
+build/

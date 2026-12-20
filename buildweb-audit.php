@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       BuildWeb Audit
  * Description:       Audits a WordPress site across 14 domains and lets an AI agent apply fixes that you approve.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Sagor Ahmed
@@ -21,7 +21,7 @@ if ( defined( 'BWA_VERSION' ) ) {
 	return;
 }
 
-define( 'BWA_VERSION', '0.1.0' );
+define( 'BWA_VERSION', '0.2.0' );
 define( 'BWA_FILE', __FILE__ );
 define( 'BWA_DIR', plugin_dir_path( __FILE__ ) );
 

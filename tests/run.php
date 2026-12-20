@@ -143,6 +143,13 @@ foreach ( $rows['items'] as $r ) {
 }
 ok( 0 === $rows['total'], 'full audit has no error findings' );
 
+// The screens get their data in-page; REST must offer no way to approve.
+$screen = \BuildWeb\Audit\Admin\Data::for_page( 'bwa-report' );
+ok( 14 === count( $screen['domains'] ) && count( $screen['findings'] ) > 50, 'issues screen data' );
+ok( isset( \BuildWeb\Audit\Admin\Data::for_page( 'bwa-settings' )['settings']['schedule'] ), 'settings screen data' );
+$routes = array_keys( rest_get_server()->get_routes() );
+ok( array() === preg_grep( '#buildweb-audit/v1/(approve|decide|reject|data)#', $routes ), 'no REST route approves or leaks nonces' );
+
 // Deferred heavy checks finish from cron.
 $run = ( new Runner() )->run( array( 'checks' => array( 'env.php_version', 'db.orphan_tables' ), 'trigger' => 'ability', 'defer_heavy' => true ) );
 ok( 'running' === $run['status'] && wp_next_scheduled( 'bwa_run_heavy', array( $run['run_id'] ) ), 'heavy checks deferred to cron' );

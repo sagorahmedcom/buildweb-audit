@@ -4,7 +4,7 @@ Tags: audit, performance, security, seo, health
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,9 @@ No. An audit writes only to the plugin's own database tables.
 Not in this version. Network activation is refused.
 
 == Changelog ==
+
+= 0.2.0 =
+* New dashboard built with React: score tiles, "Fix these first", and redesigned Issues, Approvals, History and Settings screens. Source is in ui/; build with npm run build.
 
 = 0.1.0 =
 * First version.

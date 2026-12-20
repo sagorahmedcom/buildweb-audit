@@ -4,8 +4,9 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/dist/wporg"
 rm -rf "$out"
+(cd "$root" && npm ci --no-audit --no-fund --loglevel=error && npm run build) >&2
 mkdir -p "$out/buildweb-audit"
-cp -R "$root"/{buildweb-audit.php,uninstall.php,readme.txt,src,data,assets,languages} "$out/buildweb-audit/"
+cp -R "$root"/{buildweb-audit.php,uninstall.php,readme.txt,src,data,assets,build,ui,languages,package.json} "$out/buildweb-audit/"
 rm -rf "$out/buildweb-audit/src/Updater"
 main="$out/buildweb-audit/buildweb-audit.php"
 sed -e 's|^\( \* Update URI: *\).*|\1https://wordpress.org/plugins/buildweb-audit/|' \

@@ -16,6 +16,7 @@ final class Actions {
 		}
 		add_action( 'wp_ajax_bwa_run_start', array( $this, 'run_start' ) );
 		add_action( 'wp_ajax_bwa_run_step', array( $this, 'run_step' ) );
+		add_action( 'wp_ajax_bwa_data', array( $this, 'data' ) );
 	}
 
 	private function guard( $action ) {
@@ -113,5 +114,14 @@ final class Actions {
 		}
 		$progress = ( new Runner() )->step( absint( $this->post( 'run_id' ) ), 8 );
 		$progress ? wp_send_json_success( $progress ) : wp_send_json_error( null, 404 );
+	}
+
+	/** Refreshes the overview after a run, without a page load. */
+	public function data() {
+		check_ajax_referer( 'bwa_run' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		wp_send_json_success( Data::for_page( 'bwa' ) );
 	}
 }

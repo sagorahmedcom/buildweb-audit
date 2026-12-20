@@ -19,16 +19,16 @@ final class Admin {
 		$views   = new Views();
 		$pending = Approvals::count_pending();
 		$bubble  = $pending ? ' <span class="awaiting-mod">' . (int) $pending . '</span>' : '';
-		add_menu_page( 'BuildWeb Audit', 'BuildWeb Audit' . $bubble, 'manage_options', 'bwa', array( $views, 'dashboard' ), 'dashicons-shield', 76 );
+		add_menu_page( 'BuildWeb Audit', 'BuildWeb Audit' . $bubble, 'manage_options', 'bwa', array( $views, 'render' ), 'dashicons-shield', 76 );
 		$subs = array(
-			'bwa'           => array( __( 'Dashboard', 'buildweb-audit' ), 'dashboard' ),
-			'bwa-report'    => array( __( 'Report', 'buildweb-audit' ), 'report' ),
-			'bwa-approvals' => array( __( 'Approvals', 'buildweb-audit' ), 'approvals' ),
-			'bwa-history'   => array( __( 'History', 'buildweb-audit' ), 'history' ),
-			'bwa-settings'  => array( __( 'Settings', 'buildweb-audit' ), 'settings' ),
+			'bwa'           => __( 'Overview', 'buildweb-audit' ),
+			'bwa-report'    => __( 'Issues', 'buildweb-audit' ),
+			'bwa-approvals' => __( 'Approvals', 'buildweb-audit' ),
+			'bwa-history'   => __( 'History', 'buildweb-audit' ),
+			'bwa-settings'  => __( 'Settings', 'buildweb-audit' ),
 		);
 		foreach ( $subs as $slug => $s ) {
-			add_submenu_page( 'bwa', $s[0], $s[0] . ( 'bwa-approvals' === $slug ? $bubble : '' ), 'manage_options', $slug, array( $views, $s[1] ) );
+			add_submenu_page( 'bwa', $s, $s . ( 'bwa-approvals' === $slug ? $bubble : '' ), 'manage_options', $slug, array( $views, 'render' ) );
 		}
 	}
 
@@ -37,19 +37,11 @@ final class Admin {
 		if ( ! in_array( $page, self::PAGES, true ) ) {
 			return;
 		}
+		$asset = require dirname( BWA_FILE ) . '/build/index.asset.php';
 		wp_enqueue_style( 'bwa-admin', plugins_url( 'assets/admin.css', BWA_FILE ), array(), BWA_VERSION );
-		wp_enqueue_script( 'bwa-admin', plugins_url( 'assets/admin.js', BWA_FILE ), array(), BWA_VERSION, true );
-		wp_localize_script(
-			'bwa-admin',
-			'bwaAdmin',
-			array(
-				'ajax'   => admin_url( 'admin-ajax.php' ),
-				'nonce'  => wp_create_nonce( 'bwa_run' ),
-				'report' => admin_url( 'admin.php?page=bwa-report' ),
-				'failed' => __( 'The audit stopped. Reload the page and try again.', 'buildweb-audit' ),
-				'copied' => __( 'Copied', 'buildweb-audit' ),
-			)
-		);
+		wp_enqueue_script( 'bwa-admin', plugins_url( 'build/index.js', BWA_FILE ), $asset['dependencies'], $asset['version'], true );
+		wp_set_script_translations( 'bwa-admin', 'buildweb-audit' );
+		wp_add_inline_script( 'bwa-admin', 'window.bwaData = ' . wp_json_encode( Data::for_page( $page ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 	}
 
 	public function admin_bar( $bar ) {

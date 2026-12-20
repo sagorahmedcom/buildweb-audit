@@ -39,6 +39,7 @@ jobs:
           extensions: mysqli
           tools: wp-cli
           ini-values: memory_limit=512M
+      - run: npm ci --no-audit --no-fund && npm run build
       - run: |
           curl -sSfL -o /tmp/wordpress.zip https://wordpress.org/latest.zip
           unzip -q /tmp/wordpress.zip -d /tmp/unpacked
@@ -53,6 +54,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - run: bin/build-wporg.sh
       - uses: WordPress/plugin-check-action@v1
         with:

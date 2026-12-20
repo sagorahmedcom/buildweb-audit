@@ -16,3 +16,7 @@ WordPress site audit with approve-then-fix for AI agents. User-facing notes: [re
 ## Agent use
 
 Abilities `buildweb-audit/*`: `run-audit`, `get-findings`, `get-finding`, `request-approval`, then the owner approves in wp-admin, then `get-approval-status` and `apply-fix`.
+
+## Build
+
+The admin screens are React (`ui/`). After a fresh clone run `npm ci && npm run build`; release zips already include the built files.

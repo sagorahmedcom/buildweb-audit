@@ -1,0 +1,13 @@
+{
+  "name": "buildweb-audit",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build ui/index.js --output-path=build",
+    "start": "wp-scripts start ui/index.js --output-path=build"
+  },
+  "devDependencies": {
+    "@babel/runtime": "^8.1.8",
+    "@wordpress/scripts": "^30.27.0"
+  }
+}

@@ -7,3 +7,4 @@
 - A bounded fix is a `Strategy` in `src/Fixes/`, listed in `Fixes::BUILT_IN`, with a complete undo snapshot.
 - Never add: eval, drop-ins, mu-plugins, telemetry, or any API path that approves a fix.
 - Test with `tests/run.php` against a throwaway site.
+- Admin screens are React in `ui/`, built to `build/` (`npm run build`). Classic JSX runtime for WordPress 6.0. `Admin\Data` carries approval nonces: never expose it over REST.
