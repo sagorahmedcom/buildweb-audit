@@ -40,9 +40,9 @@ jobs:
           tools: wp-cli
           ini-values: memory_limit=512M
       - run: |
-          curl -sSfL -o /tmp/wordpress.zip https://wordpress.org/latest.zip
-          unzip -q /tmp/wordpress.zip -d /tmp/unpacked
-          mv /tmp/unpacked/wordpress /tmp/wp
+          # wordpress.org refuses some CI runners, so use the official GitHub mirror.
+          tag=$(git ls-remote --tags --refs https://github.com/WordPress/WordPress | awk -F/ '{print $NF}' | sort -V | tail -1)
+          git clone -q --depth 1 --branch "$tag" https://github.com/WordPress/WordPress /tmp/wp
           wp config create --path=/tmp/wp --dbname=wp --dbuser=root --dbpass=root --dbhost=127.0.0.1
           wp core install --path=/tmp/wp --url=http://localhost --title=Test --admin_user=admin --admin_password="$(openssl rand -hex 12)" --admin_email=ci@example.test
           ln -s "$PWD" /tmp/wp/wp-content/plugins/buildweb-audit
