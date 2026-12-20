@@ -1,0 +1,92 @@
+{
+  "classic-editor": {
+    "risk": "safe",
+    "snippet_lines": 8,
+    "lost": "Nothing.",
+    "brief": "Disable the block editor with add_filter( 'use_block_editor_for_post', '__return_false' ) in a small site plugin, then deactivate. Existing content is unaffected."
+  },
+  "disable-comments": {
+    "risk": "safe",
+    "snippet_lines": 30,
+    "lost": "The settings screen.",
+    "brief": "Close comments with the comments_open and pings_open filters, remove comment support from post types and hide the admin menu. Existing comments stay in the database."
+  },
+  "disable-xml-rpc": {
+    "risk": "safe",
+    "snippet_lines": 3,
+    "lost": "Nothing.",
+    "brief": "Add add_filter( 'xmlrpc_enabled', '__return_false' ). Check first that no mobile app or Jetpack relies on XML-RPC."
+  },
+  "insert-headers-and-footers": {
+    "risk": "needs_review",
+    "snippet_lines": 25,
+    "lost": "The editing screen; snippets move into code.",
+    "brief": "Copy every snippet out before deactivating, then print each from wp_head or wp_footer in a site plugin. Losing a tracking snippet breaks analytics silently."
+  },
+  "code-snippets": {
+    "risk": "migration_required",
+    "snippet_lines": 0,
+    "lost": "The snippet manager; snippets live in the database.",
+    "brief": "Export all snippets, move each active one into a site plugin, test one at a time, then deactivate. Deactivating first removes behaviour the site depends on."
+  },
+  "svg-support": {
+    "risk": "needs_review",
+    "snippet_lines": 40,
+    "lost": "Sanitising settings.",
+    "brief": "Allowing SVG uploads is a security risk without sanitising. Keep a sanitising plugin, or restrict SVG uploads to administrators and sanitise on upload."
+  },
+  "duplicate-page": {
+    "risk": "safe",
+    "snippet_lines": 35,
+    "lost": "Extra options.",
+    "brief": "Add a row action that inserts a draft copy of the post with its meta and terms."
+  },
+  "duplicate-post": {
+    "risk": "safe",
+    "snippet_lines": 35,
+    "lost": "Bulk and rewrite-republish features.",
+    "brief": "Add a row action that inserts a draft copy with meta and terms. Keep the plugin if rewrite-and-republish is used."
+  },
+  "google-analytics-for-wordpress": {
+    "risk": "needs_review",
+    "snippet_lines": 10,
+    "lost": "Dashboard reports and event tracking.",
+    "brief": "Print the gtag snippet from wp_head with the existing measurement ID, gated by the consent tool. Note which custom events were tracked first."
+  },
+  "wp-mail-smtp": {
+    "risk": "do_not_touch",
+    "snippet_lines": 0,
+    "lost": "Reliable mail delivery.",
+    "brief": "Keep it. Replacing mail transport with a snippet is not worth the deliverability risk."
+  },
+  "redirection": {
+    "risk": "migration_required",
+    "snippet_lines": 0,
+    "lost": "Redirect management and logs.",
+    "brief": "Export every redirect first and recreate them in the web server or SEO plugin. Verify old URLs before deactivating."
+  },
+  "header-footer-code-manager": {
+    "risk": "needs_review",
+    "snippet_lines": 25,
+    "lost": "The editing screen.",
+    "brief": "Copy each snippet and its display rules into a site plugin before deactivating."
+  },
+  "wp-pagenavi": {
+    "risk": "needs_review",
+    "snippet_lines": 5,
+    "lost": "Custom pagination markup.",
+    "brief": "Replace the template call with the_posts_pagination() and restyle."
+  },
+  "limit-login-attempts-reloaded": {
+    "risk": "do_not_touch",
+    "snippet_lines": 0,
+    "lost": "Brute-force protection.",
+    "brief": "Keep it unless the host or a security plugin already limits logins."
+  },
+  "contact-form-7": {
+    "risk": "migration_required",
+    "snippet_lines": 0,
+    "lost": "All forms and their mail settings.",
+    "brief": "Recreate each form in the replacement, update every shortcode, submit a test entry per form, then deactivate."
+  }
+}

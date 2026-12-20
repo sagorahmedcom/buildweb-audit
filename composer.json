@@ -1,0 +1,13 @@
+{
+	"name": "sagorahmedcom/buildweb-audit",
+	"description": "WordPress site audit with approve-then-fix for AI agents.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": { "php": ">=7.4" },
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.0",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+	},
+	"autoload": { "psr-4": { "BuildWeb\\Audit\\": "src/" } },
+	"config": { "allow-plugins": { "dealerdirect/phpcodesniffer-composer-installer": true } }
+}

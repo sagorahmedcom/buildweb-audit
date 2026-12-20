@@ -1,0 +1,336 @@
+{
+  "litespeed-cache": {
+    "capabilities": [
+      "caching",
+      "image-optimisation"
+    ],
+    "prefixes": [
+      "litespeed.",
+      "litespeed_"
+    ]
+  },
+  "wp-rocket": {
+    "capabilities": [
+      "caching"
+    ],
+    "prefixes": [
+      "wp_rocket",
+      "rocket_"
+    ]
+  },
+  "w3-total-cache": {
+    "capabilities": [
+      "caching"
+    ],
+    "prefixes": [
+      "w3tc_",
+      "w3_"
+    ]
+  },
+  "wp-super-cache": {
+    "capabilities": [
+      "caching"
+    ],
+    "prefixes": [
+      "wpsupercache",
+      "ossdl_"
+    ]
+  },
+  "autoptimize": {
+    "capabilities": [
+      "asset-optimisation"
+    ],
+    "prefixes": [
+      "autoptimize_"
+    ]
+  },
+  "wordpress-seo": {
+    "capabilities": [
+      "seo",
+      "redirects"
+    ],
+    "prefixes": [
+      "wpseo",
+      "yoast_"
+    ]
+  },
+  "seo-by-rank-math": {
+    "capabilities": [
+      "seo",
+      "redirects"
+    ],
+    "prefixes": [
+      "rank_math",
+      "rank-math"
+    ]
+  },
+  "all-in-one-seo-pack": {
+    "capabilities": [
+      "seo"
+    ],
+    "prefixes": [
+      "aioseo"
+    ]
+  },
+  "redirection": {
+    "capabilities": [
+      "redirects"
+    ],
+    "prefixes": [
+      "redirection_"
+    ]
+  },
+  "gravityforms": {
+    "capabilities": [
+      "forms"
+    ],
+    "prefixes": [
+      "gform_",
+      "gf_",
+      "rg_"
+    ]
+  },
+  "contact-form-7": {
+    "capabilities": [
+      "forms"
+    ],
+    "prefixes": [
+      "wpcf7"
+    ]
+  },
+  "wpforms-lite": {
+    "capabilities": [
+      "forms"
+    ],
+    "prefixes": [
+      "wpforms_"
+    ]
+  },
+  "fluentform": {
+    "capabilities": [
+      "forms"
+    ],
+    "prefixes": [
+      "fluentform",
+      "_fluentform"
+    ]
+  },
+  "ninja-forms": {
+    "capabilities": [
+      "forms"
+    ],
+    "prefixes": [
+      "ninja_forms",
+      "nf_",
+      "nf3_"
+    ]
+  },
+  "wordfence": {
+    "capabilities": [
+      "security"
+    ],
+    "prefixes": [
+      "wordfence",
+      "wf"
+    ]
+  },
+  "sucuri-scanner": {
+    "capabilities": [
+      "security"
+    ],
+    "prefixes": [
+      "sucuri"
+    ]
+  },
+  "better-wp-security": {
+    "capabilities": [
+      "security"
+    ],
+    "prefixes": [
+      "itsec",
+      "itsec_"
+    ]
+  },
+  "limit-login-attempts-reloaded": {
+    "capabilities": [
+      "login-protection"
+    ],
+    "prefixes": [
+      "limit_login"
+    ]
+  },
+  "updraftplus": {
+    "capabilities": [
+      "backup"
+    ],
+    "prefixes": [
+      "updraft"
+    ]
+  },
+  "all-in-one-wp-migration": {
+    "capabilities": [
+      "migration",
+      "backup"
+    ],
+    "prefixes": [
+      "ai1wm"
+    ]
+  },
+  "duplicator": {
+    "capabilities": [
+      "migration",
+      "backup"
+    ],
+    "prefixes": [
+      "duplicator"
+    ]
+  },
+  "elementor": {
+    "capabilities": [
+      "page-builder"
+    ],
+    "prefixes": [
+      "elementor",
+      "_elementor",
+      "e_"
+    ]
+  },
+  "elementor-pro": {
+    "capabilities": [
+      "page-builder-addon"
+    ],
+    "prefixes": [
+      "elementor_pro"
+    ]
+  },
+  "js_composer": {
+    "capabilities": [
+      "page-builder"
+    ],
+    "prefixes": [
+      "wpb_",
+      "vc_"
+    ]
+  },
+  "envira-gallery-lite": {
+    "capabilities": [
+      "gallery"
+    ],
+    "prefixes": [
+      "envira"
+    ]
+  },
+  "nextgen-gallery": {
+    "capabilities": [
+      "gallery"
+    ],
+    "prefixes": [
+      "ngg",
+      "photocrati"
+    ]
+  },
+  "revslider": {
+    "capabilities": [
+      "slider"
+    ],
+    "prefixes": [
+      "revslider",
+      "rs-"
+    ]
+  },
+  "ml-slider": {
+    "capabilities": [
+      "slider"
+    ],
+    "prefixes": [
+      "metaslider"
+    ]
+  },
+  "google-site-kit": {
+    "capabilities": [
+      "analytics"
+    ],
+    "prefixes": [
+      "googlesitekit"
+    ]
+  },
+  "google-analytics-for-wordpress": {
+    "capabilities": [
+      "analytics"
+    ],
+    "prefixes": [
+      "monsterinsights"
+    ]
+  },
+  "smush": {
+    "capabilities": [
+      "image-optimisation"
+    ],
+    "prefixes": [
+      "wp-smush",
+      "wp_smush",
+      "smush"
+    ]
+  },
+  "ewww-image-optimizer": {
+    "capabilities": [
+      "image-optimisation"
+    ],
+    "prefixes": [
+      "ewww"
+    ]
+  },
+  "imagify": {
+    "capabilities": [
+      "image-optimisation"
+    ],
+    "prefixes": [
+      "imagify"
+    ]
+  },
+  "wp-mail-smtp": {
+    "capabilities": [
+      "smtp"
+    ],
+    "prefixes": [
+      "wp_mail_smtp",
+      "wpms_"
+    ]
+  },
+  "classic-editor": {
+    "capabilities": [
+      "editor"
+    ],
+    "prefixes": [
+      "classic-editor"
+    ]
+  },
+  "insert-headers-and-footers": {
+    "capabilities": [
+      "snippets"
+    ],
+    "prefixes": [
+      "ihaf_",
+      "wpcode"
+    ]
+  },
+  "akismet": {
+    "capabilities": [
+      "anti-spam"
+    ],
+    "prefixes": [
+      "akismet"
+    ]
+  },
+  "woocommerce": {
+    "capabilities": [
+      "ecommerce"
+    ],
+    "prefixes": [
+      "woocommerce",
+      "wc_",
+      "_wc",
+      "actionscheduler_"
+    ]
+  }
+}

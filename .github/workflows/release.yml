@@ -1,0 +1,18 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches the plugin version
+        run: grep -q "^ \* Version: *${GITHUB_REF_NAME#v}$" buildweb-audit.php
+      - run: bin/build-zip.sh dist
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/buildweb-audit.zip --generate-notes
