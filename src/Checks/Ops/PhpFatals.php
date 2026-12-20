@@ -12,11 +12,11 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class PhpFatals extends AbstractCheck {
-	const ID = 'ops.php_fatals';
-	const TITLE = 'Recent PHP fatal errors';
+	const ID     = 'ops.php_fatals';
+	const TITLE  = 'Recent PHP fatal errors';
 	const WEIGHT = 9;
-	const COST = 'heavy';
-	const WHY = 'Fatal errors mean something is broken for visitors or admins.';
+	const COST   = 'heavy';
+	const WHY    = 'Fatal errors mean something is broken for visitors or admins.';
 	const ADVICE = 'Trace each fatal to its plugin or theme and fix or remove it.';
 	public function run( Context $ctx ): CheckResult {
 		$tail = Env::tail( Env::debug_log() ) . Env::tail( (string) ini_get( 'error_log' ) );

@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class TableOverhead extends AbstractCheck {
-	const ID = 'db.table_overhead';
-	const TITLE = 'Table overhead';
+	const ID     = 'db.table_overhead';
+	const TITLE  = 'Table overhead';
 	const WEIGHT = 2;
-	const WHY = 'Unused space left after deletes wastes disk and slows backups.';
+	const WHY    = 'Unused space left after deletes wastes disk and slows backups.';
 	const ADVICE = 'Run OPTIMIZE TABLE in a quiet period after a backup.';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;

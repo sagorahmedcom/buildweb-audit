@@ -13,10 +13,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class AnalyticsConsent extends PageCheck {
-	const ID = 'privacy.analytics_before_consent';
-	const TITLE = 'Analytics before consent';
+	const ID     = 'privacy.analytics_before_consent';
+	const TITLE  = 'Analytics before consent';
 	const WEIGHT = 6;
-	const WHY = 'Loading analytics before the visitor agrees breaks consent rules in many countries.';
+	const WHY    = 'Loading analytics before the visitor agrees breaks consent rules in many countries.';
 	const ADVICE = 'Gate analytics behind the consent tool or use consent mode.';
 	protected function inspect( Page $page, Context $ctx ) {
 		// A consent tool rewrites the script type until consent is given.

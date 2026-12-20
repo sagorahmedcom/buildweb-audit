@@ -11,16 +11,16 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class BrokenLinks extends AbstractCheck {
-	const ID = 'seo.broken_links';
-	const TITLE = 'Broken internal links';
-	const WEIGHT = 6;
-	const COST = 'heavy';
+	const ID       = 'seo.broken_links';
+	const TITLE    = 'Broken internal links';
+	const WEIGHT   = 6;
+	const COST     = 'heavy';
 	const REQUIRES = array( 'page' );
-	const WHY = 'Broken links frustrate visitors and waste crawl budget.';
-	const ADVICE = 'Fix or remove each listed link, or add a redirect.';
+	const WHY      = 'Broken links frustrate visitors and waste crawl budget.';
+	const ADVICE   = 'Fix or remove each listed link, or add a redirect.';
 	public function run( Context $ctx ): CheckResult {
 		$links = array();
-		$home = home_url( '/' );
+		$home  = home_url( '/' );
 		foreach ( $ctx->pages() as $url => $res ) {
 			$page = new \BuildWeb\Audit\Core\Page( $url, $res );
 			foreach ( $page->all( '//a[@href]/@href' ) as $a ) {
@@ -34,7 +34,7 @@ class BrokenLinks extends AbstractCheck {
 			}
 		}
 		$links = array_slice( $links, 0, (int) \BuildWeb\Audit\Data\Settings::get( 'crawl_limit' ), true );
-		$bad = array();
+		$bad   = array();
 		foreach ( $links as $href => $from ) {
 			$code = $ctx->fetcher->get( $href, 3, false )['code'];
 			if ( 404 === $code || 410 === $code ) {

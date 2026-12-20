@@ -11,13 +11,13 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class OrphanTables extends AbstractCheck {
-	const ID = 'db.orphan_tables';
-	const TITLE = 'Tables left by removed plugins';
+	const ID     = 'db.orphan_tables';
+	const TITLE  = 'Tables left by removed plugins';
 	const WEIGHT = 3;
-	const COST = 'heavy';
-	const WHY = 'Deleted plugins often leave their tables behind.';
+	const COST   = 'heavy';
+	const WHY    = 'Deleted plugins often leave their tables behind.';
 	const ADVICE = 'Confirm no installed plugin uses each table, export it, then drop it.';
-	const RISK = 'do_not_touch';
+	const RISK   = 'do_not_touch';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;
 		$tables = (array) $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $wpdb->prefix ) . '%' ) );
@@ -31,7 +31,7 @@ class OrphanTables extends AbstractCheck {
 		foreach ( $unclaimed as $i => $table ) {
 			$name = substr( $table, strlen( $wpdb->prefix ) );
 			foreach ( $ctx->plugins as $file => $data ) {
-				$slug = Context::slug( $file );
+				$slug     = Context::slug( $file );
 				$prefixes = array_merge( (array) ( $map[ $slug ]['prefixes'] ?? array() ), array( str_replace( '-', '_', $slug ) . '_' ) );
 				foreach ( $prefixes as $p ) {
 					if ( 0 === strpos( $name, $p ) ) {

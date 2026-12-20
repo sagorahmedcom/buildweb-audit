@@ -12,12 +12,12 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class RobotsTxt extends AbstractCheck {
-	const ID = 'seo.robots_txt';
-	const TITLE = 'robots.txt';
-	const WEIGHT = 5;
+	const ID       = 'seo.robots_txt';
+	const TITLE    = 'robots.txt';
+	const WEIGHT   = 5;
 	const REQUIRES = array( 'page' );
-	const WHY = 'A wrong robots.txt can block the whole site from search engines.';
-	const ADVICE = 'Remove "Disallow: /" and make sure /robots.txt answers.';
+	const WHY      = 'A wrong robots.txt can block the whole site from search engines.';
+	const ADVICE   = 'Remove "Disallow: /" and make sure /robots.txt answers.';
 	public function run( Context $ctx ): CheckResult {
 		$res = $ctx->fetcher->get( home_url( '/robots.txt' ) );
 		if ( 200 !== $res['code'] ) {

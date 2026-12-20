@@ -13,10 +13,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Lang extends PageCheck {
-	const ID = 'a11y.lang';
-	const TITLE = 'Page language';
+	const ID     = 'a11y.lang';
+	const TITLE  = 'Page language';
 	const WEIGHT = 7;
-	const WHY = 'Screen readers need the language to pronounce text.';
+	const WHY    = 'Screen readers need the language to pronounce text.';
 	const ADVICE = 'Call language_attributes() on the html element.';
 	protected function inspect( Page $page, Context $ctx ) {
 		return $page->count( '//html[@lang and string-length(@lang)>0]' ) ? null : 'no lang attribute';

@@ -11,13 +11,13 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class EnvironmentIndicators extends AbstractCheck {
-	const ID = 'ops.environment_indicators';
-	const TITLE = 'Environment mismatch';
+	const ID     = 'ops.environment_indicators';
+	const TITLE  = 'Environment mismatch';
 	const WEIGHT = 4;
-	const WHY = 'A test site configured as production sends real emails and takes real payments.';
+	const WHY    = 'A test site configured as production sends real emails and takes real payments.';
 	const ADVICE = 'Set WP_ENVIRONMENT_TYPE correctly in wp-config.php.';
 	public function run( Context $ctx ): CheckResult {
-		$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+		$host      = (string) wp_parse_url( home_url(), PHP_URL_HOST );
 		$test_host = (bool) preg_match( '#^(test|staging|stage|dev)\.#', $host );
 		if ( $test_host && 'production' === $ctx->environment ) {
 			return $this->issue( 'warning', "$host looks like a test site but the environment is production." );

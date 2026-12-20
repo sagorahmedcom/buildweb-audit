@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class SiteHealth extends AbstractCheck {
-	const ID = 'ops.site_health';
-	const TITLE = 'Site Health critical issues';
+	const ID     = 'ops.site_health';
+	const TITLE  = 'Site Health critical issues';
 	const WEIGHT = 6;
-	const WHY = 'Core already tests some things; its critical results belong here too.';
+	const WHY    = 'Core already tests some things; its critical results belong here too.';
 	const ADVICE = 'Open Tools > Site Health and follow the critical items.';
 	public function run( Context $ctx ): CheckResult {
 		$data = json_decode( (string) get_transient( 'health-check-site-status-result' ), true );

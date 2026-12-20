@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class SpamProtection extends FormCheck {
-	const ID = 'forms.spam_protection';
-	const TITLE = 'Form spam protection';
+	const ID     = 'forms.spam_protection';
+	const TITLE  = 'Form spam protection';
 	const WEIGHT = 5;
-	const WHY = 'Unprotected forms fill the inbox with spam and damage mail reputation.';
+	const WHY    = 'Unprotected forms fill the inbox with spam and damage mail reputation.';
 	const ADVICE = 'Add a honeypot or captcha field.';
 	protected function inspect( array $form, Context $ctx ) {
 		if ( null === $form['spam'] ) {

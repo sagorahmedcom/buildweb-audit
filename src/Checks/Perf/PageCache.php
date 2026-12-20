@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class PageCache extends AbstractCheck {
-	const ID = 'perf.page_cache';
-	const TITLE = 'Page caching';
-	const WEIGHT = 7;
-	const WHY = 'Page caching is the biggest single server speed gain; two caching plugins fight each other.';
-	const ADVICE = 'Install one page cache plugin, or enable the host cache.';
+	const ID      = 'perf.page_cache';
+	const TITLE   = 'Page caching';
+	const WEIGHT  = 7;
+	const WHY     = 'Page caching is the biggest single server speed gain; two caching plugins fight each other.';
+	const ADVICE  = 'Install one page cache plugin, or enable the host cache.';
 	const PLUGINS = array( 'litespeed-cache', 'wp-rocket', 'w3-total-cache', 'wp-super-cache', 'wp-fastest-cache', 'cache-enabler', 'sg-cachepress', 'breeze', 'hummingbird-performance' );
 	public function run( Context $ctx ): CheckResult {
 		$found = array();
@@ -26,7 +26,14 @@ class PageCache extends AbstractCheck {
 		}
 		if ( count( $found ) > 1 ) {
 			$drop = end( $found );
-			return $this->issue( 'critical', 'Conflicting cache plugins: ' . implode( ', ', array_keys( $found ) ), array( 'subject' => 'caching', 'fix' => FixPlan::bounded( 'deactivate_plugin', array( 'plugin' => $drop ), 'needs_review' ) ) );
+			return $this->issue(
+				'critical',
+				'Conflicting cache plugins: ' . implode( ', ', array_keys( $found ) ),
+				array(
+					'subject' => 'caching',
+					'fix'     => FixPlan::bounded( 'deactivate_plugin', array( 'plugin' => $drop ), 'needs_review' ),
+				)
+			);
 		}
 		if ( $found || ( defined( 'WP_CACHE' ) && WP_CACHE ) ) {
 			return $this->pass( $found ? key( $found ) : 'WP_CACHE is on.' );

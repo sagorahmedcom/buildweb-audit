@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Consent extends FormCheck {
-	const ID = 'forms.consent';
-	const TITLE = 'Consent field';
+	const ID     = 'forms.consent';
+	const TITLE  = 'Consent field';
 	const WEIGHT = 3;
-	const WHY = 'With a privacy policy in place, forms collecting personal data should ask for consent.';
+	const WHY    = 'With a privacy policy in place, forms collecting personal data should ask for consent.';
 	const ADVICE = 'Add an acceptance checkbox linking to the privacy policy.';
 	protected function inspect( array $form, Context $ctx ) {
 		if ( null === $form['consent'] || ! get_privacy_policy_url() ) {

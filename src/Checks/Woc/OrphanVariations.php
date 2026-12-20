@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class OrphanVariations extends WocCheck {
-	const ID = 'woc.orphan_variations';
-	const TITLE = 'Orphaned variations';
+	const ID     = 'woc.orphan_variations';
+	const TITLE  = 'Orphaned variations';
 	const WEIGHT = 4;
-	const WHY = 'Variations without a parent product slow queries and can appear in feeds.';
+	const WHY    = 'Variations without a parent product slow queries and can appear in feeds.';
 	const ADVICE = 'Use WooCommerce > Status > Tools > Delete orphaned variations.';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;

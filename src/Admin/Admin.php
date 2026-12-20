@@ -43,11 +43,11 @@ final class Admin {
 			'bwa-admin',
 			'bwaAdmin',
 			array(
-				'ajax'    => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'bwa_run' ),
-				'report'  => admin_url( 'admin.php?page=bwa-report' ),
-				'failed'  => __( 'The audit stopped. Reload the page and try again.', 'buildweb-audit' ),
-				'copied'  => __( 'Copied', 'buildweb-audit' ),
+				'ajax'   => admin_url( 'admin-ajax.php' ),
+				'nonce'  => wp_create_nonce( 'bwa_run' ),
+				'report' => admin_url( 'admin.php?page=bwa-report' ),
+				'failed' => __( 'The audit stopped. Reload the page and try again.', 'buildweb-audit' ),
+				'copied' => __( 'Copied', 'buildweb-audit' ),
 			)
 		);
 	}

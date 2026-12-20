@@ -107,9 +107,9 @@ final class Runs {
 			}
 		}
 		if ( ! empty( $args['min_severity'] ) ) {
-			$levels = array( 'notice', 'warning', 'critical' );
-			$from   = array_search( $args['min_severity'], $levels, true );
-			$set    = array_slice( $levels, (int) $from );
+			$levels  = array( 'notice', 'warning', 'critical' );
+			$from    = array_search( $args['min_severity'], $levels, true );
+			$set     = array_slice( $levels, (int) $from );
 			$where[] = 'status IN (' . implode( ',', array_fill( 0, count( $set ), '%s' ) ) . ')';
 			$values  = array_merge( $values, $set );
 		}
@@ -121,14 +121,14 @@ final class Runs {
 			}
 		}
 		$from  = ' FROM ' . Schema::table( 'findings' ) . ' WHERE ' . implode( ' AND ', $where );
-		$total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*)' . $from, $values ) );
+		$total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*)' . $from, $values ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders
 
 		$limit    = min( 500, max( 1, (int) ( $args['limit'] ?? 20 ) ) );
 		$offset   = max( 0, (int) ( $args['offset'] ?? 0 ) );
 		$order    = " ORDER BY CASE status WHEN 'critical' THEN 0 WHEN 'warning' THEN 1 WHEN 'notice' THEN 2 WHEN 'error' THEN 3 WHEN 'skipped' THEN 4 ELSE 5 END, id";
 		$values[] = $limit;
 		$values[] = $offset;
-		$rows     = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT *' . $from . $order . ' LIMIT %d OFFSET %d', $values ), ARRAY_A );
+		$rows     = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT *' . $from . $order . ' LIMIT %d OFFSET %d', $values ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders
 		return array(
 			'total'  => $total,
 			'limit'  => $limit,
@@ -146,7 +146,7 @@ final class Runs {
 			$sql     .= ' AND run_id = %d';
 			$values[] = $run_id;
 		}
-		$row = $wpdb->get_row( $wpdb->prepare( $sql . ' ORDER BY run_id DESC LIMIT 1', $values ), ARRAY_A );
+		$row = $wpdb->get_row( $wpdb->prepare( $sql . ' ORDER BY run_id DESC LIMIT 1', $values ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders
 		return $row ? self::decode_finding( $row ) : null;
 	}
 
@@ -180,8 +180,8 @@ final class Runs {
 		if ( $old['profile'] !== $new['profile'] ) {
 			return new \WP_Error( 'bwa_profile_mismatch', 'Runs used different profiles and cannot be compared.' );
 		}
-		$issues  = array( 'notice', 'warning', 'critical' );
-		$collect = static function ( $rows ) use ( $issues ) {
+		$issues              = array( 'notice', 'warning', 'critical' );
+		$collect             = static function ( $rows ) use ( $issues ) {
 			$found   = array();
 			$checked = array();
 			$blind   = array();

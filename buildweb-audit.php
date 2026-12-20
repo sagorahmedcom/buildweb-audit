@@ -26,11 +26,11 @@ define( 'BWA_FILE', __FILE__ );
 define( 'BWA_DIR', plugin_dir_path( __FILE__ ) );
 
 spl_autoload_register(
-	static function ( $class ) {
-		if ( 0 !== strpos( $class, 'BuildWeb\\Audit\\' ) ) {
+	static function ( $class_name ) {
+		if ( 0 !== strpos( $class_name, 'BuildWeb\\Audit\\' ) ) {
 			return;
 		}
-		$file = BWA_DIR . 'src/' . str_replace( '\\', '/', substr( $class, 15 ) ) . '.php';
+		$file = BWA_DIR . 'src/' . str_replace( '\\', '/', substr( $class_name, 15 ) ) . '.php';
 		if ( is_readable( $file ) ) {
 			require $file;
 		}

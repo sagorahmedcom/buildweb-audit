@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Https extends AbstractCheck {
-	const ID = 'env.https';
-	const TITLE = 'HTTPS';
+	const ID     = 'env.https';
+	const TITLE  = 'HTTPS';
 	const WEIGHT = 9;
-	const WHY = 'Without HTTPS, logins and form data travel in plain text and browsers warn visitors.';
+	const WHY    = 'Without HTTPS, logins and form data travel in plain text and browsers warn visitors.';
 	const ADVICE = 'Install an SSL certificate, set both site URLs to https and redirect http to https.';
 	public function run( Context $ctx ): CheckResult {
 		$home = (string) get_option( 'home' );

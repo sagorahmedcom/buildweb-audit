@@ -11,12 +11,12 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Coverage extends AbstractCheck {
-	const ID = 'forms.coverage';
-	const TITLE = 'Form plugin coverage';
+	const ID     = 'forms.coverage';
+	const TITLE  = 'Form plugin coverage';
 	const WEIGHT = 1;
-	const WHY = 'Says which forms this audit could and could not inspect.';
+	const WHY    = 'Says which forms this audit could and could not inspect.';
 	public function run( Context $ctx ): CheckResult {
-		$data = \BuildWeb\Audit\Forms\Forms::collect();
+		$data  = \BuildWeb\Audit\Forms\Forms::collect();
 		$notes = array();
 		foreach ( $data['unsupported'] as $slug => $version ) {
 			$notes[] = "$slug $version uses an unrecognised data format";

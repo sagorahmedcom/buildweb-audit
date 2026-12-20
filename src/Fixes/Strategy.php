@@ -19,7 +19,7 @@ abstract class Strategy {
 	}
 
 	/** Cheap estimate, in bytes, of the undo payload. */
-	public function undo_size( array $params ) {
+	public function undo_size( array $params ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
 		return 0;
 	}
 

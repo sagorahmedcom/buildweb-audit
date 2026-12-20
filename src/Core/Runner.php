@@ -75,18 +75,18 @@ final class Runner {
 		$last  = '';
 
 		while ( $state['queue'] ) {
-			$id    = $state['queue'][0];
-			$class = $all[ $id ] ?? null;
-			if ( $class && 'heavy' === $class::cost() && ! $include_heavy ) {
+			$id    = $state['queue'][0]; // phpcs:ignore Generic.Formatting.MultipleStatementAlignment
+			$class_name = $all[ $id ] ?? null;
+			if ( $class_name && 'heavy' === $class_name::cost() && ! $include_heavy ) {
 				break;
 			}
 			array_shift( $state['queue'] );
-			if ( ! $class ) {
+			if ( ! $class_name ) {
 				continue;
 			}
-			$findings = $this->execute( $class, $ctx, $off );
+			$findings = $this->execute( $class_name, $ctx, $off );
 			Runs::add_findings( $run_id, $findings );
-			$last = $class::title();
+			$last = $class_name::title();
 			if ( microtime( true ) - $began >= $budget ) {
 				break;
 			}
@@ -129,11 +129,11 @@ final class Runner {
 	}
 
 	/** @return Finding[] One broken check never kills a run. */
-	private function execute( $class, Context $ctx, array $off ) {
+	private function execute( $class_name, Context $ctx, array $off ) {
 		$check = null;
 		try {
-			$check = new $class();
-			$skip  = $this->skip_reason( $class, $ctx, $off );
+			$check = new $class_name();
+			$skip  = $this->skip_reason( $class_name, $ctx, $off );
 			if ( null !== $skip ) {
 				return array( $check->finding( 'skipped', $skip, array( 'skip_reason' => $skip ) ) );
 			}
@@ -143,31 +143,31 @@ final class Runner {
 		}
 	}
 
-	private function skip_reason( $class, Context $ctx, array $off ) {
-		if ( in_array( $class::id(), $off, true ) ) {
+	private function skip_reason( $class_name, Context $ctx, array $off ) {
+		if ( in_array( $class_name::id(), $off, true ) ) {
 			return 'disabled in settings';
 		}
-		if ( ! $class::is_applicable( $ctx ) ) {
+		if ( ! $class_name::is_applicable( $ctx ) ) {
 			return 'not applicable to this site';
 		}
 		$limit = wp_convert_hr_to_bytes( ini_get( 'memory_limit' ) );
 		if ( $limit > 0 && memory_get_usage( true ) > $limit * 0.85 ) {
 			return 'skipped to stay under the memory limit';
 		}
-		if ( in_array( 'query_monitor', $class::requires(), true ) && ! $ctx->query_monitor ) {
+		if ( in_array( 'query_monitor', $class_name::requires(), true ) && ! $ctx->query_monitor ) {
 			return 'needs Query Monitor';
 		}
-		if ( in_array( 'page', $class::requires(), true ) && ! $ctx->pages() ) {
+		if ( in_array( 'page', $class_name::requires(), true ) && ! $ctx->pages() ) {
 			return $ctx->page_failure();
 		}
 		return null;
 	}
 
 	private function summarise( $run_id, $finished, $started ) {
-		$rows    = Runs::statuses( $run_id );
-		$all     = Registry::all();
-		$worst   = array();
-		$counts  = array_fill_keys( array_keys( Score::RANK ), 0 );
+		$rows   = Runs::statuses( $run_id );
+		$all    = Registry::all();
+		$worst  = array();
+		$counts = array_fill_keys( array_keys( Score::RANK ), 0 );
 		foreach ( $rows as $r ) {
 			++$counts[ $r['status'] ];
 			$id = $r['check_id'];

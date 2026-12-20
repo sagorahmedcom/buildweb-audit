@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class RequiredPages extends WocCheck {
-	const ID = 'woc.required_pages';
-	const TITLE = 'Required shop pages';
+	const ID     = 'woc.required_pages';
+	const TITLE  = 'Required shop pages';
 	const WEIGHT = 8;
-	const WHY = 'A missing checkout or account page stops sales.';
+	const WHY    = 'A missing checkout or account page stops sales.';
 	const ADVICE = 'Use WooCommerce > Status > Tools > Create default pages, or assign them in settings.';
 	public function run( Context $ctx ): CheckResult {
 		$missing = array();

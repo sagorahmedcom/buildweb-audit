@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Smtp extends AbstractCheck {
-	const ID = 'forms.smtp';
-	const TITLE = 'Mail delivery';
+	const ID     = 'forms.smtp';
+	const TITLE  = 'Mail delivery';
 	const WEIGHT = 8;
-	const WHY = 'Bare wp_mail() on shared hosting is often dropped or marked as spam.';
+	const WHY    = 'Bare wp_mail() on shared hosting is often dropped or marked as spam.';
 	const ADVICE = 'Install an SMTP plugin and connect a transactional mail service.';
 	public function run( Context $ctx ): CheckResult {
 		$known = array( 'wp-mail-smtp', 'fluent-smtp', 'post-smtp', 'easy-wp-smtp', 'wp-mail-bank', 'sureforms-smtp', 'gravitysmtp', 'mailgun', 'sendgrid-email-delivery-simplified', 'site-mailer' );

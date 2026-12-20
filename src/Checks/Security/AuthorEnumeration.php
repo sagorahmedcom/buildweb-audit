@@ -11,13 +11,13 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class AuthorEnumeration extends AbstractCheck {
-	const ID = 'security.author_enumeration';
-	const TITLE = 'Author enumeration';
-	const WEIGHT = 3;
+	const ID       = 'security.author_enumeration';
+	const TITLE    = 'Author enumeration';
+	const WEIGHT   = 3;
 	const REQUIRES = array( 'page' );
-	const WHY = '?author=1 redirects reveal usernames.';
+	const WHY      = '?author=1 redirects reveal usernames.';
 	public function run( Context $ctx ): CheckResult {
-		$res = $ctx->fetcher->get( home_url( '/?author=1' ), 0 );
+		$res      = $ctx->fetcher->get( home_url( '/?author=1' ), 0 );
 		$location = $res['headers']['location'] ?? '';
 		$location = is_array( $location ) ? end( $location ) : $location;
 		if ( false !== strpos( (string) $location, '/author/' ) ) {

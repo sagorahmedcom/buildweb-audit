@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class FocusOutline extends AbstractCheck {
-	const ID = 'a11y.focus_outline';
-	const TITLE = 'Focus outline removed';
+	const ID     = 'a11y.focus_outline';
+	const TITLE  = 'Focus outline removed';
 	const WEIGHT = 5;
-	const WHY = 'Keyboard users cannot see where they are without a focus indicator.';
+	const WHY    = 'Keyboard users cannot see where they are without a focus indicator.';
 	const ADVICE = 'Remove outline:none, or add a visible :focus-visible style.';
 	public function run( Context $ctx ): CheckResult {
 		$css = '';

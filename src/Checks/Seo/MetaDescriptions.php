@@ -14,10 +14,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class MetaDescriptions extends PageCheck {
-	const ID = 'seo.meta_descriptions';
-	const TITLE = 'Meta descriptions';
+	const ID     = 'seo.meta_descriptions';
+	const TITLE  = 'Meta descriptions';
 	const WEIGHT = 6;
-	const WHY = 'The description is the summary searchers read before clicking.';
+	const WHY    = 'The description is the summary searchers read before clicking.';
 	const ADVICE = 'Write a description of about 70 to 160 characters for each listed page.';
 	protected function inspect( Page $page, Context $ctx ) {
 		$node = $page->all( '//meta[@name="description"]/@content' );

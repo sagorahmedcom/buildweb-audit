@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class StalePosts extends AbstractCheck {
-	const ID = 'content.stale_posts';
-	const TITLE = 'Outdated posts';
+	const ID     = 'content.stale_posts';
+	const TITLE  = 'Outdated posts';
 	const WEIGHT = 3;
-	const WHY = 'Content untouched for years is often wrong.';
+	const WHY    = 'Content untouched for years is often wrong.';
 	const ADVICE = 'Review and update or retire old posts.';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;

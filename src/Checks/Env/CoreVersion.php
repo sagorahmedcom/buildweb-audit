@@ -11,13 +11,13 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class CoreVersion extends AbstractCheck {
-	const ID = 'env.core_version';
-	const TITLE = 'WordPress version';
+	const ID     = 'env.core_version';
+	const TITLE  = 'WordPress version';
 	const WEIGHT = 9;
-	const WHY = 'Core updates carry security fixes.';
+	const WHY    = 'Core updates carry security fixes.';
 	const ADVICE = 'Back up, then update WordPress from Dashboard > Updates.';
 	public function run( Context $ctx ): CheckResult {
-		$data = get_site_transient( 'update_core' );
+		$data   = get_site_transient( 'update_core' );
 		$latest = $data->updates[0]->current ?? null;
 		if ( ! $latest ) {
 			return $this->skip( 'WordPress has no update information yet' );

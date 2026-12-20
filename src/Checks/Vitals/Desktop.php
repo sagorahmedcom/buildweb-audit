@@ -11,8 +11,8 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Desktop extends Mobile {
-	const ID = 'vitals.desktop';
-	const TITLE = 'Core Web Vitals (desktop)';
-	const WEIGHT = 6;
+	const ID       = 'vitals.desktop';
+	const TITLE    = 'Core Web Vitals (desktop)';
+	const WEIGHT   = 6;
 	const STRATEGY = 'desktop';
 }

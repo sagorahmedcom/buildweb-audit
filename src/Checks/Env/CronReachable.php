@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class CronReachable extends AbstractCheck {
-	const ID = 'env.cron_reachable';
-	const TITLE = 'wp-cron reachable';
+	const ID     = 'env.cron_reachable';
+	const TITLE  = 'wp-cron reachable';
 	const WEIGHT = 6;
-	const WHY = 'If wp-cron cannot be reached, scheduled posts, backups and emails stop.';
+	const WHY    = 'If wp-cron cannot be reached, scheduled posts, backups and emails stop.';
 	const ADVICE = 'Allow loopback requests to wp-cron.php or set up a server cron job.';
 	public function run( Context $ctx ): CheckResult {
 		if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {

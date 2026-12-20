@@ -11,12 +11,12 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class DebugLog extends AbstractCheck {
-	const ID = 'security.debug_log';
-	const TITLE = 'Public debug.log';
-	const WEIGHT = 8;
+	const ID       = 'security.debug_log';
+	const TITLE    = 'Public debug.log';
+	const WEIGHT   = 8;
 	const REQUIRES = array( 'page' );
-	const WHY = 'A readable debug log leaks paths, queries and sometimes personal data.';
-	const ADVICE = 'Delete the file, move the log outside the web root or block access to it.';
+	const WHY      = 'A readable debug log leaks paths, queries and sometimes personal data.';
+	const ADVICE   = 'Delete the file, move the log outside the web root or block access to it.';
 	public function run( Context $ctx ): CheckResult {
 		if ( ! file_exists( WP_CONTENT_DIR . '/debug.log' ) ) {
 			return $this->pass( 'No debug.log in wp-content.' );

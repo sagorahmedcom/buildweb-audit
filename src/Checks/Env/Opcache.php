@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Opcache extends AbstractCheck {
-	const ID = 'env.opcache';
-	const TITLE = 'OPcache';
+	const ID     = 'env.opcache';
+	const TITLE  = 'OPcache';
 	const WEIGHT = 5;
-	const WHY = 'Without OPcache, PHP recompiles every file on every request.';
+	const WHY    = 'Without OPcache, PHP recompiles every file on every request.';
 	const ADVICE = 'Enable OPcache in the hosting PHP settings.';
 	public function run( Context $ctx ): CheckResult {
 		if ( 'cli' === PHP_SAPI ) {

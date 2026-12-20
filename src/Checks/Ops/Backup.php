@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Backup extends AbstractCheck {
-	const ID = 'ops.backup';
-	const TITLE = 'Backups';
+	const ID     = 'ops.backup';
+	const TITLE  = 'Backups';
 	const WEIGHT = 9;
-	const WHY = 'Without a recent backup, one mistake or attack can be permanent.';
+	const WHY    = 'Without a recent backup, one mistake or attack can be permanent.';
 	const ADVICE = 'Schedule off-site backups and test a restore.';
 	public function run( Context $ctx ): CheckResult {
 		$found = array_intersect( $ctx->active_slugs(), array( 'updraftplus', 'backwpup', 'duplicator', 'all-in-one-wp-migration', 'wpvivid-backuprestore', 'backupbuddy', 'blogvault-real-time-backup', 'jetpack' ) );

@@ -24,7 +24,7 @@ final class Operations {
 			'type'  => 'array',
 			'items' => $string,
 		);
-		$op     = static function ( $method, $description, $props = array(), $required = array(), $readonly = true, $destructive = false ) {
+		$op     = static function ( $method, $description, $props = array(), $required = array(), $readonly = true, $destructive = false ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter, Universal.NamingConventions.NoReservedKeywordParameterNames
 			$schema = array(
 				'type'                 => 'object',
 				'properties'           => $props,
@@ -41,16 +41,70 @@ final class Operations {
 		return array(
 			'list-checks'         => $op( 'list_checks', 'What this site can audit: checks, domains, applicability and which are skipped.' ),
 			'get-site-snapshot'   => $op( 'snapshot', 'Environment, inventory and derived site type.' ),
-			'run-audit'           => $op( 'run_audit', 'Runs an audit. Returns run_id, scores and counts, not the findings.', array( 'domains' => $list, 'checks' => $list, 'profile' => $string ), array(), false ),
-			'get-findings'        => $op( 'get_findings', 'Findings of a run, paginated.', array( 'run_id' => $id, 'domain' => $string, 'status' => $string, 'min_severity' => array( 'type' => 'string', 'enum' => array( 'notice', 'warning', 'critical' ) ), 'limit' => $id, 'offset' => array( 'type' => 'integer', 'minimum' => 0 ), 'include_snoozed' => array( 'type' => 'boolean' ) ) ),
-			'get-finding'         => $op( 'get_finding', 'One finding in full, including its fix plan.', array( 'finding_id' => $string, 'run_id' => $id ), array( 'finding_id' ) ),
+			'run-audit'           => $op(
+				'run_audit',
+				'Runs an audit. Returns run_id, scores and counts, not the findings.',
+				array(
+					'domains' => $list,
+					'checks'  => $list,
+					'profile' => $string,
+				),
+				array(),
+				false
+			),
+			'get-findings'        => $op(
+				'get_findings',
+				'Findings of a run, paginated.',
+				array(
+					'run_id'          => $id,
+					'domain'          => $string,
+					'status'          => $string,
+					'min_severity'    => array(
+						'type' => 'string',
+						'enum' => array( 'notice', 'warning', 'critical' ),
+					),
+					'limit'           => $id,
+					'offset'          => array(
+						'type'    => 'integer',
+						'minimum' => 0,
+					),
+					'include_snoozed' => array( 'type' => 'boolean' ),
+				)
+			),
+			'get-finding'         => $op(
+				'get_finding',
+				'One finding in full, including its fix plan.',
+				array(
+					'finding_id' => $string,
+					'run_id'     => $id,
+				),
+				array( 'finding_id' )
+			),
 			'get-run-summary'     => $op( 'summary', 'Scores plus deltas against the previous run of the same profile.', array( 'run_id' => $id ) ),
-			'compare-runs'        => $op( 'compare', 'Fixed, new and unchanged findings between two runs.', array( 'from' => $id, 'to' => $id ), array( 'from', 'to' ) ),
+			'compare-runs'        => $op(
+				'compare',
+				'Fixed, new and unchanged findings between two runs.',
+				array(
+					'from' => $id,
+					'to'   => $id,
+				),
+				array( 'from', 'to' )
+			),
 			'get-approval-status' => $op( 'approval_status', 'State of an approval request.', array( 'approval_id' => $id ), array( 'approval_id' ) ),
 			'request-approval'    => $op( 'request_approval', 'Creates a pending approval with a preview. The site owner approves it in wp-admin.', array( 'finding_id' => $string ), array( 'finding_id' ), false ),
 			'apply-fix'           => $op( 'apply_fix', 'Applies a fix the owner has approved.', array( 'approval_id' => $id ), array( 'approval_id' ), false, true ),
 			'undo-fix'            => $op( 'undo_fix', 'Reverts an applied fix.', array( 'fix_log_id' => $id ), array( 'fix_log_id' ), false, true ),
-			'snooze-finding'      => $op( 'snooze', 'Hides a finding until a date (YYYY-MM-DD).', array( 'finding_id' => $string, 'reason' => $string, 'until' => $string ), array( 'finding_id', 'reason', 'until' ), false ),
+			'snooze-finding'      => $op(
+				'snooze',
+				'Hides a finding until a date (YYYY-MM-DD).',
+				array(
+					'finding_id' => $string,
+					'reason'     => $string,
+					'until'      => $string,
+				),
+				array( 'finding_id', 'reason', 'until' ),
+				false
+			),
 		);
 	}
 

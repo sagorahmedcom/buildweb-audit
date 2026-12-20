@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class PluginFootprint extends AbstractCheck {
-	const ID = 'perf.plugin_footprint';
-	const TITLE = 'Per-plugin footprint';
+	const ID     = 'perf.plugin_footprint';
+	const TITLE  = 'Per-plugin footprint';
 	const WEIGHT = 3;
-	const COST = 'medium';
-	const WHY = 'Shows which plugins add the most hooks, assets, shortcodes and autoloaded data.';
+	const COST   = 'medium';
+	const WHY    = 'Shows which plugins add the most hooks, assets, shortcodes and autoloaded data.';
 	const ADVICE = 'Review the heaviest plugins and replace or remove the ones that earn little.';
 
 	private static function owner( $file ) {
@@ -49,7 +49,7 @@ class PluginFootprint extends AbstractCheck {
 	public function run( Context $ctx ): CheckResult {
 		global $wp_filter, $shortcode_tags, $wpdb;
 		$data = array();
-		$add = static function ( $slug, $key, $n = 1 ) use ( &$data ) {
+		$add  = static function ( $slug, $key, $n = 1 ) use ( &$data ) {
 			if ( $slug && 'buildweb-audit' !== $slug ) {
 				$data[ $slug ][ $key ] = ( $data[ $slug ][ $key ] ?? 0 ) + $n;
 			}
@@ -73,7 +73,7 @@ class PluginFootprint extends AbstractCheck {
 		}
 		$map = json_decode( (string) file_get_contents( BWA_DIR . 'data/capability-map.json' ), true ); // phpcs:ignore
 		foreach ( $ctx->active_slugs() as $slug ) {
-			$known = ! empty( $map[ $slug ]['prefixes'] );
+			$known    = ! empty( $map[ $slug ]['prefixes'] );
 			$prefixes = $known ? $map[ $slug ]['prefixes'] : array( str_replace( '-', '_', $slug ) . '_' );
 			foreach ( $prefixes as $p ) {
 				$bytes = (int) $wpdb->get_var( $wpdb->prepare( "SELECT SUM(LENGTH(option_value)) FROM {$wpdb->options} WHERE option_name LIKE %s AND autoload IN ('yes','on','auto','auto-on')", $wpdb->esc_like( $p ) . '%' ) );
@@ -83,10 +83,15 @@ class PluginFootprint extends AbstractCheck {
 				}
 			}
 		}
-		uasort( $data, static function ( $a, $b ) { return ( $b['hooks'] ?? 0 ) <=> ( $a['hooks'] ?? 0 ); } );
+		uasort(
+			$data,
+			static function ( $a, $b ) {
+				return ( $b['hooks'] ?? 0 ) <=> ( $a['hooks'] ?? 0 );
+			}
+		);
 		$lines = array();
 		foreach ( $data as $slug => $d ) {
-			$lines[] = sprintf( '%s: %d hooks, %d assets, %s autoloaded', $slug, $d['hooks'] ?? 0, $d['assets'] ?? 0, size_format( $d['autoload_bytes'] ?? 0 ) ?: '0 B' );
+			$lines[] = sprintf( '%s: %d hooks, %d assets, %s autoloaded', $slug, $d['hooks'] ?? 0, $d['assets'] ?? 0, size_format( (int) ( $d['autoload_bytes'] ?? 0 ), 1 ) );
 		}
 		return $this->pass( $lines ? self::sample( $lines, 8 ) : 'No plugin footprint found.', array( 'plugins' => $data ) );
 	}

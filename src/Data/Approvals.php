@@ -45,7 +45,7 @@ final class Approvals {
 			$values[] = current_time( 'mysql', true );
 		}
 		array_push( $values, (int) $id, $from, current_time( 'mysql', true ) );
-		return 1 === $wpdb->query( $wpdb->prepare( 'UPDATE ' . Schema::table( 'approvals' ) . " SET $set WHERE approval_id = %d AND state = %s AND expires_at > %s", $values ) );
+		return 1 === $wpdb->query( $wpdb->prepare( 'UPDATE ' . Schema::table( 'approvals' ) . " SET $set WHERE approval_id = %d AND state = %s AND expires_at > %s", $values ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders
 	}
 
 	public static function expire() {

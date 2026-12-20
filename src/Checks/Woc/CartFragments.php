@@ -12,12 +12,12 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class CartFragments extends WocCheck {
-	const ID = 'woc.cart_fragments';
-	const TITLE = 'Cart fragments';
-	const WEIGHT = 4;
+	const ID       = 'woc.cart_fragments';
+	const TITLE    = 'Cart fragments';
+	const WEIGHT   = 4;
 	const REQUIRES = array( 'page' );
-	const WHY = 'The cart fragments script makes an uncached request on every page view.';
-	const ADVICE = 'Dequeue wc-cart-fragments where no live mini cart is shown.';
+	const WHY      = 'The cart fragments script makes an uncached request on every page view.';
+	const ADVICE   = 'Dequeue wc-cart-fragments where no live mini cart is shown.';
 	public function run( Context $ctx ): CheckResult {
 		foreach ( $ctx->pages() as $url => $res ) {
 			if ( false !== strpos( $res['body'], 'cart-fragments' ) ) {

@@ -14,10 +14,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class AssetWeight extends PageCheck {
-	const ID = 'perf.asset_weight';
-	const TITLE = 'CSS and JavaScript weight';
+	const ID     = 'perf.asset_weight';
+	const TITLE  = 'CSS and JavaScript weight';
 	const WEIGHT = 6;
-	const WHY = 'Many large files make pages slow, especially on phones.';
+	const WHY    = 'Many large files make pages slow, especially on phones.';
 	const ADVICE = 'Remove unused plugin assets and combine or minify with the caching plugin.';
 	protected function inspect( Page $page, Context $ctx ) {
 		$count = 0;
@@ -25,10 +25,10 @@ class AssetWeight extends PageCheck {
 		foreach ( $page->all( '//script[@src]/@src|//link[@rel="stylesheet"]/@href' ) as $a ) {
 			++$count;
 			// Local files are measured on disk; remote ones only counted.
-			$url = strtok( $a->value, '?' );
+			$url  = strtok( $a->value, '?' );
 			$base = site_url( '/' );
 			if ( 0 === strpos( $url, $base ) ) {
-				$file = ABSPATH . substr( $url, strlen( $base ) );
+				$file   = ABSPATH . substr( $url, strlen( $base ) );
 				$bytes += ( 0 === validate_file( substr( $url, strlen( $base ) ) ) && is_file( $file ) ) ? filesize( $file ) : 0;
 			}
 		}

@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class MultiplePlugins extends AbstractCheck {
-	const ID = 'seo.multiple_plugins';
-	const TITLE = 'Multiple SEO plugins';
-	const WEIGHT = 9;
-	const WHY = 'Two SEO plugins print conflicting titles, canonicals and sitemaps.';
+	const ID      = 'seo.multiple_plugins';
+	const TITLE   = 'Multiple SEO plugins';
+	const WEIGHT  = 9;
+	const WHY     = 'Two SEO plugins print conflicting titles, canonicals and sitemaps.';
 	const PLUGINS = array( 'wordpress-seo', 'seo-by-rank-math', 'all-in-one-seo-pack', 'wp-seopress', 'autodescription', 'squirrly-seo' );
 	public function run( Context $ctx ): CheckResult {
 		$found = array();
@@ -24,7 +24,14 @@ class MultiplePlugins extends AbstractCheck {
 			}
 		}
 		if ( count( $found ) > 1 ) {
-			return $this->issue( 'critical', implode( ', ', array_keys( $found ) ), array( 'subject' => 'seo', 'fix' => FixPlan::bounded( 'deactivate_plugin', array( 'plugin' => end( $found ) ), 'needs_review' ) ) );
+			return $this->issue(
+				'critical',
+				implode( ', ', array_keys( $found ) ),
+				array(
+					'subject' => 'seo',
+					'fix'     => FixPlan::bounded( 'deactivate_plugin', array( 'plugin' => end( $found ) ), 'needs_review' ),
+				)
+			);
 		}
 		return $this->pass( $found ? key( $found ) : 'No dedicated SEO plugin.' );
 	}

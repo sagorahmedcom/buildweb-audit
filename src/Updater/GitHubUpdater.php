@@ -23,7 +23,13 @@ final class GitHubUpdater {
 		if ( defined( 'BWA_GITHUB_TOKEN' ) && BWA_GITHUB_TOKEN ) {
 			$headers['Authorization'] = 'Bearer ' . BWA_GITHUB_TOKEN;
 		}
-		$res     = wp_remote_get( 'https://api.github.com/repos/' . self::REPO . '/releases/latest', array( 'timeout' => 10, 'headers' => $headers ) );
+		$res     = wp_remote_get(
+			'https://api.github.com/repos/' . self::REPO . '/releases/latest',
+			array(
+				'timeout' => 10,
+				'headers' => $headers,
+			)
+		);
 		$release = array();
 		if ( ! is_wp_error( $res ) && 200 === wp_remote_retrieve_response_code( $res ) ) {
 			$json = json_decode( wp_remote_retrieve_body( $res ), true );

@@ -11,13 +11,20 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Extensions extends AbstractCheck {
-	const ID = 'env.extensions';
-	const TITLE = 'PHP extensions';
+	const ID     = 'env.extensions';
+	const TITLE  = 'PHP extensions';
 	const WEIGHT = 5;
-	const WHY = 'WordPress and many plugins need these for images, translations and remote requests.';
+	const WHY    = 'WordPress and many plugins need these for images, translations and remote requests.';
 	const ADVICE = 'Enable the missing extensions in the hosting PHP settings.';
 	public function run( Context $ctx ): CheckResult {
-		$missing = array_values( array_filter( array( 'intl', 'curl', 'mbstring', 'zip' ), static function ( $e ) { return ! extension_loaded( $e ); } ) );
+		$missing = array_values(
+			array_filter(
+				array( 'intl', 'curl', 'mbstring', 'zip' ),
+				static function ( $e ) {
+					return ! extension_loaded( $e );
+				}
+			)
+		);
 		if ( ! extension_loaded( 'imagick' ) && ! extension_loaded( 'gd' ) ) {
 			$missing[] = 'imagick or gd';
 		}

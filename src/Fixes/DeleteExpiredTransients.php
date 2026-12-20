@@ -46,7 +46,7 @@ final class DeleteExpiredTransients extends Strategy {
 		$rows = array();
 		foreach ( array_chunk( self::names( (int) $params['before'] ), 200 ) as $chunk ) {
 			$in   = implode( ',', array_fill( 0, count( $chunk ), '%s' ) );
-			$rows = array_merge( $rows, (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->options} WHERE option_name IN ($in)", $chunk ), ARRAY_A ) );
+			$rows = array_merge( $rows, (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->options} WHERE option_name IN ($in)", $chunk ), ARRAY_A ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders
 		}
 		return $rows;
 	}
@@ -56,7 +56,7 @@ final class DeleteExpiredTransients extends Strategy {
 		$size = 0;
 		foreach ( array_chunk( self::names( (int) $params['before'] ), 500 ) as $chunk ) {
 			$in    = implode( ',', array_fill( 0, count( $chunk ), '%s' ) );
-			$size += (int) $wpdb->get_var( $wpdb->prepare( "SELECT SUM(LENGTH(option_name) + LENGTH(option_value)) FROM {$wpdb->options} WHERE option_name IN ($in)", $chunk ) );
+			$size += (int) $wpdb->get_var( $wpdb->prepare( "SELECT SUM(LENGTH(option_name) + LENGTH(option_value)) FROM {$wpdb->options} WHERE option_name IN ($in)", $chunk ) ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders
 		}
 		return (int) ( $size * 1.4 );
 	}
@@ -88,7 +88,7 @@ final class DeleteExpiredTransients extends Strategy {
 	public function undo( array $payload ) {
 		global $wpdb;
 		// option_id is left out so a reused ID cannot overwrite another option.
-		$rows = array_map(
+		$rows   = array_map(
 			static function ( $r ) {
 				unset( $r['option_id'] );
 				return $r;

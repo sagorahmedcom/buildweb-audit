@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class CronOverdue extends AbstractCheck {
-	const ID = 'perf.cron_overdue';
-	const TITLE = 'Overdue cron events';
+	const ID     = 'perf.cron_overdue';
+	const TITLE  = 'Overdue cron events';
 	const WEIGHT = 9;
-	const WHY = 'A cron backlog runs all at once on a visitor request and can cause 503 errors.';
+	const WHY    = 'A cron backlog runs all at once on a visitor request and can cause 503 errors.';
 	const ADVICE = 'Set up a real server cron for wp-cron.php and find the events that keep failing.';
 	public function run( Context $ctx ): CheckResult {
 		$late = array();

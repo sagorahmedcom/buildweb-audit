@@ -15,7 +15,13 @@ final class Export {
 		$findings = array();
 		$offset   = 0;
 		do {
-			$page     = Runs::findings( $run['run_id'], array( 'limit' => 500, 'offset' => $offset ) );
+			$page     = Runs::findings(
+				$run['run_id'],
+				array(
+					'limit'  => 500,
+					'offset' => $offset,
+				)
+			);
 			$findings = array_merge( $findings, $page['items'] );
 			$offset  += 500;
 		} while ( $offset < $page['total'] );

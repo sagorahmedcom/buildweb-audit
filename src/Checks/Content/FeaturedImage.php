@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class FeaturedImage extends AbstractCheck {
-	const ID = 'content.featured_image';
-	const TITLE = 'Missing featured images';
+	const ID     = 'content.featured_image';
+	const TITLE  = 'Missing featured images';
 	const WEIGHT = 3;
-	const WHY = 'Posts without an image look broken in listings and social shares.';
+	const WHY    = 'Posts without an image look broken in listings and social shares.';
 	const ADVICE = 'Add featured images.';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;

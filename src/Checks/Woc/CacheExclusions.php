@@ -12,17 +12,17 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class CacheExclusions extends WocCheck {
-	const ID = 'woc.cache_exclusions';
-	const TITLE = 'Cart and checkout caching';
-	const WEIGHT = 9;
+	const ID       = 'woc.cache_exclusions';
+	const TITLE    = 'Cart and checkout caching';
+	const WEIGHT   = 9;
 	const REQUIRES = array( 'page' );
-	const WHY = 'A cached cart or checkout can show one customer another customer\'s data.';
-	const ADVICE = 'Exclude cart, checkout and my-account from every cache layer.';
+	const WHY      = 'A cached cart or checkout can show one customer another customer\'s data.';
+	const ADVICE   = 'Exclude cart, checkout and my-account from every cache layer.';
 	public function run( Context $ctx ): CheckResult {
-		$bad = array();
+		$bad  = array();
 		$seen = 0;
 		foreach ( array( 'cart', 'checkout', 'myaccount' ) as $page ) {
-			$id = (int) get_option( "woocommerce_{$page}_page_id" );
+			$id  = (int) get_option( "woocommerce_{$page}_page_id" );
 			$res = $id ? $ctx->fetcher->get( get_permalink( $id ) ) : null;
 			if ( ! $res || 200 !== $res['code'] ) {
 				continue;

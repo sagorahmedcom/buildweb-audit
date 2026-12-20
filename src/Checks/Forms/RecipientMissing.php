@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class RecipientMissing extends FormCheck {
-	const ID = 'forms.recipient_missing';
-	const TITLE = 'Form recipient';
+	const ID     = 'forms.recipient_missing';
+	const TITLE  = 'Form recipient';
 	const WEIGHT = 10;
-	const WHY = 'A form with no real recipient loses every enquiry.';
+	const WHY    = 'A form with no real recipient loses every enquiry.';
 	const ADVICE = 'Set the notification recipient to a monitored address.';
 	protected function inspect( array $form, Context $ctx ) {
 		if ( ! $form['recipients'] ) {

@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class DuplicateTitles extends AbstractCheck {
-	const ID = 'content.duplicate_titles';
-	const TITLE = 'Duplicate titles';
+	const ID     = 'content.duplicate_titles';
+	const TITLE  = 'Duplicate titles';
 	const WEIGHT = 4;
-	const WHY = 'Identical titles confuse readers and search engines.';
+	const WHY    = 'Identical titles confuse readers and search engines.';
 	const ADVICE = 'Give each page a distinct title.';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;

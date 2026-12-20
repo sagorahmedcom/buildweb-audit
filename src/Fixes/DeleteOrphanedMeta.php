@@ -23,7 +23,7 @@ final class DeleteOrphanedMeta extends Strategy {
 		);
 	}
 
-	/** meta table, meta id column, foreign key, parent table, parent key. */
+	/** Meta table, meta id column, foreign key, parent table, parent key. */
 	public static function map( $type ) {
 		global $wpdb;
 		$map = array(
@@ -42,8 +42,8 @@ final class DeleteOrphanedMeta extends Strategy {
 
 	public function prepare( array $params ) {
 		global $wpdb;
-		list( $meta, $id )  = self::map( $params['type'] );
-		$params['max_id']   = (int) $wpdb->get_var( "SELECT MAX($id) FROM $meta" );
+		list( $meta, $id ) = self::map( $params['type'] );
+		$params['max_id']  = (int) $wpdb->get_var( "SELECT MAX($id) FROM $meta" );
 		return $params;
 	}
 

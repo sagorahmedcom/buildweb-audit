@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 final class SetOption extends Strategy {
 	const ID = 'set_option';
 
-	/** option => allowed values; null means a published page ID. */
+	/** Map of option => allowed values; null means a published page ID. */
 	const ALLOWED = array(
 		'blog_public'                 => array( '0', '1' ),
 		'wp_attachment_pages_enabled' => array( '0' ),

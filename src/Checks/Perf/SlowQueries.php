@@ -12,12 +12,12 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class SlowQueries extends AbstractCheck {
-	const ID = 'perf.slow_queries';
-	const TITLE = 'Slow database queries';
-	const WEIGHT = 5;
+	const ID       = 'perf.slow_queries';
+	const TITLE    = 'Slow database queries';
+	const WEIGHT   = 5;
 	const REQUIRES = array( 'query_monitor' );
-	const WHY = 'Slow queries hold up every page that runs them.';
-	const ADVICE = 'Open Query Monitor on the affected page and fix or replace the component that runs the query.';
+	const WHY      = 'Slow queries hold up every page that runs them.';
+	const ADVICE   = 'Open Query Monitor on the affected page and fix or replace the component that runs the query.';
 	public function run( Context $ctx ): CheckResult {
 		$collector = \QM_Collectors::get( 'db_queries' );
 		if ( $collector && method_exists( $collector, 'process' ) ) {

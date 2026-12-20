@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class DebugLogSize extends AbstractCheck {
-	const ID = 'ops.debug_log_size';
-	const TITLE = 'debug.log size';
+	const ID     = 'ops.debug_log_size';
+	const TITLE  = 'debug.log size';
 	const WEIGHT = 3;
-	const WHY = 'A huge log fills the disk and points to repeating errors.';
+	const WHY    = 'A huge log fills the disk and points to repeating errors.';
 	const ADVICE = 'Fix the repeating errors, then truncate the log.';
 	public function run( Context $ctx ): CheckResult {
 		$file = Env::debug_log();

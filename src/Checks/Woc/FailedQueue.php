@@ -13,10 +13,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class FailedQueue extends WocCheck {
-	const ID = 'woc.queue_failures';
-	const TITLE = 'Failed WooCommerce jobs';
+	const ID     = 'woc.queue_failures';
+	const TITLE  = 'Failed WooCommerce jobs';
 	const WEIGHT = 6;
-	const WHY = 'Failed jobs mean webhooks, emails or stock updates did not happen.';
+	const WHY    = 'Failed jobs mean webhooks, emails or stock updates did not happen.';
 	const ADVICE = 'Read the failure messages in Scheduled Actions and fix the cause.';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;

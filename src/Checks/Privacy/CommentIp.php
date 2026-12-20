@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class CommentIp extends AbstractCheck {
-	const ID = 'privacy.comment_ip';
-	const TITLE = 'Comment IP retention';
+	const ID     = 'privacy.comment_ip';
+	const TITLE  = 'Comment IP retention';
 	const WEIGHT = 2;
-	const WHY = 'Keeping IP addresses forever is personal data you may not need.';
+	const WHY    = 'Keeping IP addresses forever is personal data you may not need.';
 	const ADVICE = 'Anonymise old comment IPs or filter pre_comment_user_ip.';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;

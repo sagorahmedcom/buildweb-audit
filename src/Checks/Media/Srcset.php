@@ -13,11 +13,11 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Srcset extends PageCheck {
-	const ID = 'media.srcset';
-	const TITLE = 'Responsive images';
+	const ID     = 'media.srcset';
+	const TITLE  = 'Responsive images';
 	const WEIGHT = 3;
 	const STATUS = 'notice';
-	const WHY = 'Without srcset, phones download desktop-size images.';
+	const WHY    = 'Without srcset, phones download desktop-size images.';
 	const ADVICE = 'Output images with wp_get_attachment_image or add srcset.';
 	protected function inspect( Page $page, Context $ctx ) {
 		$n = $page->count( '//img[contains(@src,"/uploads/") and not(@srcset)]' );

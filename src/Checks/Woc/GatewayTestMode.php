@@ -13,10 +13,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class GatewayTestMode extends WocCheck {
-	const ID = 'woc.gateway_test_mode';
-	const TITLE = 'Payment gateway test mode';
+	const ID     = 'woc.gateway_test_mode';
+	const TITLE  = 'Payment gateway test mode';
 	const WEIGHT = 10;
-	const WHY = 'Test mode on a live store means no money is collected.';
+	const WHY    = 'Test mode on a live store means no money is collected.';
 	const ADVICE = 'Switch the gateway to live mode with live keys.';
 	public function run( Context $ctx ): CheckResult {
 		if ( 'production' !== $ctx->environment || Env::is_non_production( $ctx ) ) {

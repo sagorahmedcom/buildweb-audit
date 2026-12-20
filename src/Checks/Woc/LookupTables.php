@@ -13,10 +13,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class LookupTables extends WocCheck {
-	const ID = 'woc.lookup_tables';
-	const TITLE = 'Order lookup table size';
+	const ID     = 'woc.lookup_tables';
+	const TITLE  = 'Order lookup table size';
 	const WEIGHT = 2;
-	const WHY = 'Very large lookup tables slow reports.';
+	const WHY    = 'Very large lookup tables slow reports.';
 	const ADVICE = 'Review analytics retention.';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;

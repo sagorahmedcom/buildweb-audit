@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Confirmation extends FormCheck {
-	const ID = 'forms.confirmation';
-	const TITLE = 'Form confirmation';
+	const ID     = 'forms.confirmation';
+	const TITLE  = 'Form confirmation';
 	const WEIGHT = 4;
-	const WHY = 'Without a success message visitors submit twice or think it failed.';
+	const WHY    = 'Without a success message visitors submit twice or think it failed.';
 	const ADVICE = 'Add a success message or redirect.';
 	protected function inspect( array $form, Context $ctx ) {
 		if ( null === $form['confirmation'] ) {

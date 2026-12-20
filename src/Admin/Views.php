@@ -45,14 +45,14 @@ final class Views {
 	}
 
 	/** A POST button for an admin-post action. */
-	private function form( $action, $nonce, array $fields, $label, $class = 'button' ) {
+	private function form( $action, $nonce, array $fields, $label, $css_class = 'button' ) {
 		echo '<form method="post" class="bwa-inline" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( $nonce );
 		echo '<input type="hidden" name="action" value="' . esc_attr( 'bwa_' . $action ) . '">';
 		foreach ( $fields as $k => $v ) {
 			echo '<input type="hidden" name="' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '">';
 		}
-		echo '<button type="submit" class="' . esc_attr( $class ) . '">' . esc_html( $label ) . '</button></form> ';
+		echo '<button type="submit" class="' . esc_attr( $css_class ) . '">' . esc_html( $label ) . '</button></form> ';
 	}
 
 	public function dashboard() {
@@ -176,15 +176,35 @@ final class Views {
 			echo '<div class="bwa-approval"><h2>' . esc_html( $finding['title'] ?? $a['finding_id'] ) . '</h2>';
 			echo '<p><code>' . esc_html( $a['finding_id'] ) . '</code> · ' . esc_html( $finding['evidence'] ?? '' ) . '</p>';
 			echo '<p><strong>' . esc_html( $a['preview']['summary'] ) . '</strong></p><div class="bwa-diff">';
-			foreach ( array( 'before' => __( 'Before', 'buildweb-audit' ), 'after' => __( 'After', 'buildweb-audit' ) ) as $k => $label ) {
+			foreach ( array(
+				'before' => __( 'Before', 'buildweb-audit' ),
+				'after'  => __( 'After', 'buildweb-audit' ),
+			) as $k => $label ) {
 				echo '<div><b>' . esc_html( $label ) . '</b><pre>' . esc_html( wp_json_encode( $a['preview'][ $k ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ) . '</pre></div>';
 			}
 			/* translators: 1: origin, 2: date. */
 			echo '</div><p>' . esc_html( sprintf( __( 'Requested via %1$s. Expires %2$s UTC.', 'buildweb-audit' ), $a['requested_via'], $a['expires_at'] ) ) . '</p>';
 			$id = $a['approval_id'];
 			if ( 'pending' === $a['state'] ) {
-				$this->form( 'decide', 'bwa_decide_' . $id, array( 'approval_id' => $id, 'decision' => 'approve' ), __( 'Approve', 'buildweb-audit' ), 'button button-primary' );
-				$this->form( 'decide', 'bwa_decide_' . $id, array( 'approval_id' => $id, 'decision' => 'reject' ), __( 'Reject', 'buildweb-audit' ) );
+				$this->form(
+					'decide',
+					'bwa_decide_' . $id,
+					array(
+						'approval_id' => $id,
+						'decision'    => 'approve',
+					),
+					__( 'Approve', 'buildweb-audit' ),
+					'button button-primary'
+				);
+				$this->form(
+					'decide',
+					'bwa_decide_' . $id,
+					array(
+						'approval_id' => $id,
+						'decision'    => 'reject',
+					),
+					__( 'Reject', 'buildweb-audit' )
+				);
 			} else {
 				echo '<p>' . esc_html__( 'Approved. The agent can apply it, or you can apply it now.', 'buildweb-audit' ) . '</p>';
 				$this->form( 'apply', 'bwa_apply', array( 'approval_id' => $id ), __( 'Apply now', 'buildweb-audit' ), 'button button-primary' );
@@ -246,7 +266,11 @@ final class Views {
 			__( 'Scheduled audit', 'buildweb-audit' ),
 			static function () use ( $s ) {
 				echo '<select name="bwa[schedule]">';
-				foreach ( array( '' => __( 'Off', 'buildweb-audit' ), 'daily' => __( 'Daily', 'buildweb-audit' ), 'weekly' => __( 'Weekly', 'buildweb-audit' ) ) as $v => $l ) {
+				foreach ( array(
+					''       => __( 'Off', 'buildweb-audit' ),
+					'daily'  => __( 'Daily', 'buildweb-audit' ),
+					'weekly' => __( 'Weekly', 'buildweb-audit' ),
+				) as $v => $l ) {
 					echo '<option value="' . esc_attr( $v ) . '"' . selected( $s['schedule'], $v, false ) . '>' . esc_html( $l ) . '</option>';
 				}
 				echo '</select>';

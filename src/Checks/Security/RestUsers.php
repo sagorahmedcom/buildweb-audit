@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class RestUsers extends AbstractCheck {
-	const ID = 'security.rest_user_enumeration';
-	const TITLE = 'User list over REST';
-	const WEIGHT = 5;
+	const ID       = 'security.rest_user_enumeration';
+	const TITLE    = 'User list over REST';
+	const WEIGHT   = 5;
 	const REQUIRES = array( 'page' );
-	const WHY = 'A public user list gives attackers the usernames.';
+	const WHY      = 'A public user list gives attackers the usernames.';
 	public function run( Context $ctx ): CheckResult {
 		$res = $ctx->fetcher->get( rest_url( 'wp/v2/users' ) );
 		if ( 200 === $res['code'] && false !== strpos( $res['body'], '"slug"' ) ) {

@@ -11,14 +11,19 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class MetaIndexes extends AbstractCheck {
-	const ID = 'db.meta_indexes';
-	const TITLE = 'Meta table indexes';
+	const ID     = 'db.meta_indexes';
+	const TITLE  = 'Meta table indexes';
 	const WEIGHT = 7;
-	const WHY = 'Missing indexes make every meta lookup scan the whole table.';
+	const WHY    = 'Missing indexes make every meta lookup scan the whole table.';
 	const ADVICE = 'Recreate the standard WordPress indexes on the listed columns after a backup.';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;
-		$want = array( $wpdb->postmeta => array( 'post_id', 'meta_key' ), $wpdb->usermeta => array( 'user_id', 'meta_key' ), $wpdb->termmeta => array( 'term_id', 'meta_key' ), $wpdb->commentmeta => array( 'comment_id', 'meta_key' ) );
+		$want    = array(
+			$wpdb->postmeta    => array( 'post_id', 'meta_key' ),
+			$wpdb->usermeta    => array( 'user_id', 'meta_key' ),
+			$wpdb->termmeta    => array( 'term_id', 'meta_key' ),
+			$wpdb->commentmeta => array( 'comment_id', 'meta_key' ),
+		);
 		$missing = array();
 		foreach ( $want as $table => $cols ) {
 			$rows = (array) $wpdb->get_results( "SHOW INDEX FROM `$table`" );

@@ -11,17 +11,25 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class SslExpiry extends AbstractCheck {
-	const ID = 'security.ssl_expiry';
-	const TITLE = 'SSL certificate expiry';
+	const ID     = 'security.ssl_expiry';
+	const TITLE  = 'SSL certificate expiry';
 	const WEIGHT = 9;
-	const WHY = 'An expired certificate blocks visitors with a warning.';
+	const WHY    = 'An expired certificate blocks visitors with a warning.';
 	const ADVICE = 'Renew the certificate and check auto-renewal.';
 	public function run( Context $ctx ): CheckResult {
 		if ( 0 !== strpos( home_url(), 'https://' ) || ! function_exists( 'openssl_x509_parse' ) ) {
 			return $this->skip( 'no HTTPS or no OpenSSL' );
 		}
-		$host = wp_parse_url( home_url(), PHP_URL_HOST );
-		$stream = stream_context_create( array( 'ssl' => array( 'capture_peer_cert' => true, 'verify_peer' => false, 'verify_peer_name' => false ) ) );
+		$host   = wp_parse_url( home_url(), PHP_URL_HOST );
+		$stream = stream_context_create(
+			array(
+				'ssl' => array(
+					'capture_peer_cert' => true,
+					'verify_peer'       => false,
+					'verify_peer_name'  => false,
+				),
+			)
+		);
 		$client = @stream_socket_client( "ssl://$host:443", $errno, $error, 8, STREAM_CLIENT_CONNECT, $stream ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 		if ( ! $client ) {
 			return $this->skip( 'could not connect to read the certificate' );

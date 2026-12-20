@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class OptionCount extends AbstractCheck {
-	const ID = 'db.option_count';
-	const TITLE = 'Option count';
+	const ID     = 'db.option_count';
+	const TITLE  = 'Option count';
 	const WEIGHT = 2;
-	const WHY = 'A very large options table usually means leftover plugin data.';
+	const WHY    = 'A very large options table usually means leftover plugin data.';
 	const ADVICE = 'Review option prefixes left behind by removed plugins.';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;

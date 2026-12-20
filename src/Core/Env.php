@@ -5,8 +5,8 @@ defined( 'ABSPATH' ) || exit;
 
 /** Small shared measurements. */
 final class Env {
-	public static function threshold( $key, $default ) {
-		return apply_filters( 'bwa_threshold', $default, $key );
+	public static function threshold( $key, $fallback ) {
+		return apply_filters( 'bwa_threshold', $fallback, $key );
 	}
 
 	/** True for staging/dev sites, including ones that never set an environment type. */

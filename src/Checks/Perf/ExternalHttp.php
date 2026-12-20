@@ -11,23 +11,23 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class ExternalHttp extends AbstractCheck {
-	const ID = 'perf.external_http';
-	const TITLE = 'Server-side external HTTP calls';
-	const WEIGHT = 4;
+	const ID       = 'perf.external_http';
+	const TITLE    = 'Server-side external HTTP calls';
+	const WEIGHT   = 4;
 	const REQUIRES = array( 'query_monitor' );
-	const WHY = 'PHP waits for every external call it makes before it can finish the page.';
-	const ADVICE = 'Disable or defer the features calling the listed hosts.';
+	const WHY      = 'PHP waits for every external call it makes before it can finish the page.';
+	const ADVICE   = 'Disable or defer the features calling the listed hosts.';
 	public function run( Context $ctx ): CheckResult {
 		$collector = \QM_Collectors::get( 'http' );
 		if ( $collector && method_exists( $collector, 'process' ) ) {
 			$collector->process();
 		}
-		$data = $collector ? $collector->get_data() : null;
+		$data  = $collector ? $collector->get_data() : null;
 		$calls = is_object( $data ) ? ( $data->http ?? null ) : ( $data['http'] ?? null );
 		if ( ! is_array( $calls ) ) {
 			return $this->skip( 'Query Monitor collected no HTTP data for this request' );
 		}
-		$own = wp_parse_url( home_url(), PHP_URL_HOST );
+		$own   = wp_parse_url( home_url(), PHP_URL_HOST );
 		$hosts = array();
 		foreach ( $calls as $c ) {
 			$host = wp_parse_url( $c['url'] ?? '', PHP_URL_HOST );

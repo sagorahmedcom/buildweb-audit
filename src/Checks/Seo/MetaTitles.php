@@ -14,14 +14,14 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class MetaTitles extends PageCheck {
-	const ID = 'seo.meta_titles';
-	const TITLE = 'Page titles';
+	const ID     = 'seo.meta_titles';
+	const TITLE  = 'Page titles';
 	const WEIGHT = 7;
-	const WHY = 'The title is the headline shown in search results.';
+	const WHY    = 'The title is the headline shown in search results.';
 	const ADVICE = 'Write a unique title of about 30 to 60 characters for each listed page.';
 	protected function inspect( Page $page, Context $ctx ) {
 		$node = $page->all( '//head/title' );
-		$len = $node ? mb_strlen( trim( $node[0]->textContent ) ) : 0;
+		$len  = $node ? mb_strlen( trim( $node[0]->textContent ) ) : 0;
 		if ( ! $len ) {
 			return 'no title';
 		}

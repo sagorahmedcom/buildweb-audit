@@ -11,15 +11,15 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Sitemap extends AbstractCheck {
-	const ID = 'seo.sitemap';
-	const TITLE = 'XML sitemap';
-	const WEIGHT = 5;
+	const ID       = 'seo.sitemap';
+	const TITLE    = 'XML sitemap';
+	const WEIGHT   = 5;
 	const REQUIRES = array( 'page' );
-	const WHY = 'A sitemap helps search engines find every page.';
-	const ADVICE = 'Enable the sitemap in the SEO plugin or core and check it lists URLs.';
+	const WHY      = 'A sitemap helps search engines find every page.';
+	const ADVICE   = 'Enable the sitemap in the SEO plugin or core and check it lists URLs.';
 	public function run( Context $ctx ): CheckResult {
 		// Core knows where its own sitemap is, whatever the permalink setting.
-		$urls = array_filter(
+		$urls  = array_filter(
 			array(
 				function_exists( 'get_sitemap_url' ) ? get_sitemap_url( 'index' ) : '',
 				home_url( '/wp-sitemap.xml' ),

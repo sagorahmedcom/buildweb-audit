@@ -13,14 +13,22 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Compression extends PageCheck {
-	const ID = 'env.compression';
-	const TITLE = 'Compression';
+	const ID     = 'env.compression';
+	const TITLE  = 'Compression';
 	const WEIGHT = 4;
-	const WHY = 'Compressed HTML is several times smaller to download.';
+	const WHY    = 'Compressed HTML is several times smaller to download.';
 	const ADVICE = 'Enable gzip or Brotli at the web server or CDN.';
 	public function run( Context $ctx ): CheckResult {
 		// WordPress' HTTP client decompresses and keeps the header when the server compressed.
-		$res = wp_remote_get( home_url( '/' ), array( 'timeout' => 8, 'decompress' => false, 'sslverify' => false, 'headers' => array( 'Accept-Encoding' => 'gzip, br' ) ) );
+		$res = wp_remote_get(
+			home_url( '/' ),
+			array(
+				'timeout'    => 8,
+				'decompress' => false,
+				'sslverify'  => false,
+				'headers'    => array( 'Accept-Encoding' => 'gzip, br' ),
+			)
+		);
 		if ( is_wp_error( $res ) || 200 !== wp_remote_retrieve_response_code( $res ) ) {
 			return $this->skip( 'could not fetch the home page' );
 		}

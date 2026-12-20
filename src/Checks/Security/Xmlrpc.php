@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Xmlrpc extends AbstractCheck {
-	const ID = 'security.xmlrpc';
-	const TITLE = 'XML-RPC';
-	const WEIGHT = 4;
+	const ID       = 'security.xmlrpc';
+	const TITLE    = 'XML-RPC';
+	const WEIGHT   = 4;
 	const REQUIRES = array( 'page' );
-	const WHY = 'XML-RPC is a common target for password guessing.';
+	const WHY      = 'XML-RPC is a common target for password guessing.';
 	public function run( Context $ctx ): CheckResult {
 		$res = $ctx->fetcher->get( site_url( 'xmlrpc.php' ) );
 		if ( 403 === $res['code'] || 404 === $res['code'] ) {

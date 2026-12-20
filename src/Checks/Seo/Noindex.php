@@ -14,10 +14,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Noindex extends PageCheck {
-	const ID = 'seo.noindex_pages';
-	const TITLE = 'noindex on sampled pages';
+	const ID     = 'seo.noindex_pages';
+	const TITLE  = 'noindex on sampled pages';
 	const WEIGHT = 8;
-	const WHY = 'A noindex tag removes that page from search results.';
+	const WHY    = 'A noindex tag removes that page from search results.';
 	const ADVICE = 'Remove noindex from pages that should rank.';
 	protected function inspect( Page $page, Context $ctx ) {
 		if ( Env::is_non_production( $ctx ) || '0' === (string) get_option( 'blog_public' ) ) {

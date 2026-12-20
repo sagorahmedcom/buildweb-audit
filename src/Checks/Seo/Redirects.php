@@ -11,15 +11,15 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class Redirects extends AbstractCheck {
-	const ID = 'seo.redirect_chains';
-	const TITLE = 'Redirect chains and loops';
-	const WEIGHT = 4;
-	const COST = 'heavy';
+	const ID       = 'seo.redirect_chains';
+	const TITLE    = 'Redirect chains and loops';
+	const WEIGHT   = 4;
+	const COST     = 'heavy';
 	const REQUIRES = array( 'page' );
-	const WHY = 'Each extra redirect adds delay and loses some ranking signal.';
-	const ADVICE = 'Point old URLs straight at their final address.';
+	const WHY      = 'Each extra redirect adds delay and loses some ranking signal.';
+	const ADVICE   = 'Point old URLs straight at their final address.';
 	public function run( Context $ctx ): CheckResult {
-		$bad = array();
+		$bad  = array();
 		$urls = \BuildWeb\Audit\Core\UrlSampler::crawl_set( \BuildWeb\Audit\Data\Settings::get( 'crawl_limit' ) );
 		foreach ( $urls as $url ) {
 			$next = $url;

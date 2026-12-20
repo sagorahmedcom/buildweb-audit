@@ -16,14 +16,14 @@ final class Registry {
 			}
 		}
 		$out = array();
-		foreach ( apply_filters( 'bwa_checks', $found ) as $class ) {
-			if ( ! class_exists( $class ) || ! is_subclass_of( $class, Check::class ) ) {
+		foreach ( apply_filters( 'bwa_checks', $found ) as $class_name ) {
+			if ( ! class_exists( $class_name ) || ! is_subclass_of( $class_name, Check::class ) ) {
 				continue;
 			}
-			if ( ( new \ReflectionClass( $class ) )->isAbstract() ) {
+			if ( ( new \ReflectionClass( $class_name ) )->isAbstract() ) {
 				continue;
 			}
-			$out[ $class::id() ] = $class;
+			$out[ $class_name::id() ] = $class_name;
 		}
 		uasort(
 			$out,
@@ -52,20 +52,20 @@ final class Registry {
 		$preset   = isset( $profiles[ $profile ] ) ? $profiles[ $profile ] : array();
 		return array_filter(
 			self::all(),
-			static function ( $class ) use ( $preset, $domains, $checks ) {
-				if ( ! empty( $preset['cost'] ) && ! in_array( $class::cost(), $preset['cost'], true ) ) {
+			static function ( $class_name ) use ( $preset, $domains, $checks ) {
+				if ( ! empty( $preset['cost'] ) && ! in_array( $class_name::cost(), $preset['cost'], true ) ) {
 					return false;
 				}
-				if ( ! empty( $preset['domains'] ) && ! in_array( $class::domain(), $preset['domains'], true ) ) {
+				if ( ! empty( $preset['domains'] ) && ! in_array( $class_name::domain(), $preset['domains'], true ) ) {
 					return false;
 				}
-				if ( ! empty( $preset['checks'] ) && ! in_array( $class::id(), $preset['checks'], true ) ) {
+				if ( ! empty( $preset['checks'] ) && ! in_array( $class_name::id(), $preset['checks'], true ) ) {
 					return false;
 				}
-				if ( $domains && ! in_array( $class::domain(), $domains, true ) ) {
+				if ( $domains && ! in_array( $class_name::domain(), $domains, true ) ) {
 					return false;
 				}
-				return ! $checks || in_array( $class::id(), $checks, true );
+				return ! $checks || in_array( $class_name::id(), $checks, true );
 			}
 		);
 	}

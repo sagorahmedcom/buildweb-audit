@@ -11,16 +11,16 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class OrphanMedia extends AbstractCheck {
-	const ID = 'media.orphan_media';
-	const TITLE = 'Unused media';
+	const ID     = 'media.orphan_media';
+	const TITLE  = 'Unused media';
 	const WEIGHT = 2;
-	const COST = 'heavy';
-	const WHY = 'Unused files take disk space and backup time.';
+	const COST   = 'heavy';
+	const WHY    = 'Unused files take disk space and backup time.';
 	const ADVICE = 'Verify each file is unused (widgets, options and CSS are not checked), back up, then delete.';
-	const RISK = 'do_not_touch';
+	const RISK   = 'do_not_touch';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;
-		$rows = (array) $wpdb->get_results( "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_parent = 0 LIMIT 500" );
+		$rows    = (array) $wpdb->get_results( "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_parent = 0 LIMIT 500" );
 		$orphans = array();
 		foreach ( $rows as $r ) {
 			$file = get_post_meta( $r->ID, '_wp_attached_file', true );

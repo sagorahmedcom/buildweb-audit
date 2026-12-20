@@ -11,10 +11,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery
 
 class StaleDrafts extends AbstractCheck {
-	const ID = 'content.stale_drafts';
-	const TITLE = 'Old drafts';
+	const ID     = 'content.stale_drafts';
+	const TITLE  = 'Old drafts';
 	const WEIGHT = 1;
-	const WHY = 'Forgotten drafts add clutter.';
+	const WHY    = 'Forgotten drafts add clutter.';
 	const ADVICE = 'Publish or delete them.';
 	public function run( Context $ctx ): CheckResult {
 		global $wpdb;

@@ -37,13 +37,13 @@ final class Context {
 		$c->woocommerce    = class_exists( 'WooCommerce' );
 		$c->query_monitor  = class_exists( 'QM_Collectors' );
 
-		$types     = get_post_types(
+		$types        = get_post_types(
 			array(
 				'public'   => true,
 				'_builtin' => false,
 			)
 		);
-		$c->counts = array(
+		$c->counts    = array(
 			'posts'        => (int) wp_count_posts( 'post' )->publish,
 			'pages'        => (int) wp_count_posts( 'page' )->publish,
 			'comments'     => (int) wp_count_comments()->approved,
