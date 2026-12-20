@@ -16,6 +16,10 @@ if ( ! is_plugin_active( 'buildweb-audit/buildweb-audit.php' ) ) {
 }
 require_once WP_PLUGIN_DIR . '/buildweb-audit/buildweb-audit.php';
 require __DIR__ . '/fixtures.php';
+// Activating above happens after plugins_loaded, so hook the plugin up by hand on a fresh site.
+if ( ! has_action( 'bwa_run_heavy' ) ) {
+	\BuildWeb\Audit\Plugin::init();
+}
 
 use BuildWeb\Audit\Approvals\Manager;
 use BuildWeb\Audit\Core\Registry;
