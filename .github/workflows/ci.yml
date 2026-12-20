@@ -38,6 +38,7 @@ jobs:
           php-version: '8.3'
           extensions: mysqli
           tools: wp-cli
+          ini-values: memory_limit=512M
       - run: |
           wp core download --path=/tmp/wp
           wp config create --path=/tmp/wp --dbname=wp --dbuser=root --dbpass=root --dbhost=127.0.0.1

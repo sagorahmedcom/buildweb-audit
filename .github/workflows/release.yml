@@ -10,7 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check the tag matches the plugin version
-        run: grep -q "^ \* Version: *${GITHUB_REF_NAME#v}$" buildweb-audit.php
+        run: |
+          grep -q "^ \* Version: *${GITHUB_REF_NAME#v}$" buildweb-audit.php
       - run: bin/build-zip.sh dist
       - name: Publish
         env:
