@@ -15,8 +15,10 @@ final class GitHubUpdater {
 
 	/** @return array|null version, package, url, notes. */
 	private function release() {
+		// "Check again" on Dashboard → Updates must reach GitHub, not our cache.
+		$force  = is_admin() && ! empty( $_GET['force-check'] ); // phpcs:ignore WordPress.Security.NonceVerification
 		$cached = get_site_transient( self::CACHE );
-		if ( is_array( $cached ) ) {
+		if ( ! $force && is_array( $cached ) ) {
 			return $cached ? $cached : null;
 		}
 		$headers = array( 'Accept' => 'application/vnd.github+json' );
@@ -45,7 +47,8 @@ final class GitHubUpdater {
 				}
 			}
 		}
-		set_site_transient( self::CACHE, $release, 12 * HOUR_IN_SECONDS );
+		// A failed lookup (rate limit, timeout) is retried sooner.
+		set_site_transient( self::CACHE, $release, $release ? 12 * HOUR_IN_SECONDS : HOUR_IN_SECONDS );
 		return $release ? $release : null;
 	}
 
