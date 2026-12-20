@@ -14,7 +14,7 @@ jobs:
           grep -q "^ \* Version: *${GITHUB_REF_NAME#v}$" buildweb-audit.php
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - run: bin/build-zip.sh dist
       - name: Publish
         env:
